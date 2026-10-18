@@ -1,0 +1,1945 @@
+{
+  "generated_at_utc": "2026-10-18T15:30:51.748820+00:00",
+  "observation_window": {
+    "start": "2026-10-12T08:22:38.304999+00:00",
+    "end": "2026-10-16T19:04:45.425106+00:00"
+  },
+  "methodology": {
+    "database": "flow database evidence and decision_evidence, grouped by wallet; routine counts exclude probes and mandatory allocation",
+    "transcripts": "only public research tool calls inspected, no reasoning or assistant prose",
+    "limitations": [
+      "Evidence links are not distinct HTTP requests: cache hits, repeated pages and reused captures differ.",
+      "Inline query extraction is a lower bound: queries assembled dynamically in JavaScript may be absent. Requested URL is not proof of successful body retrieval.",
+      "The shared coordinator has its own web session; its source proposals and validation results are represented separately.",
+      "Initial 50-stock and 20-stock research dossiers are a separate phase and not a repeated full-market hourly scan."
+    ]
+  },
+  "metadata_summary": {
+    "evidence_count": 722,
+    "published_at_known": 0,
+    "first_observed_at": "2026-10-12T08:22:38.304999+00:00",
+    "last_observed_at": "2026-10-16T19:04:45.425106+00:00"
+  },
+  "asset_counts": [
+    {
+      "category": "EWC",
+      "fixed": true,
+      "count": 1
+    },
+    {
+      "category": "QQQ",
+      "fixed": true,
+      "count": 1
+    },
+    {
+      "category": "TQQQ",
+      "fixed": true,
+      "count": 1
+    },
+    {
+      "category": "US",
+      "fixed": false,
+      "count": 67
+    },
+    {
+      "category": "US",
+      "fixed": true,
+      "count": 50
+    }
+  ],
+  "watchlist_summary": {
+    "distinct_stocks": 67,
+    "wallets": 8,
+    "members": 160
+  },
+  "wallets": [
+    {
+      "code": "EWC-BALANCED",
+      "looks_for": [
+        "EWC fiyatı, Kanada banka/enerji/Shopify katılımı",
+        "USD/CAD, Bank of Canada faiz duyuruları ve Kanada ekonomik verileri",
+        "Fon sektör/bileşen ağırlıkları, temettü ve ABD–Kanada ticaret riski"
+      ],
+      "routine_evidence_link_count": 57,
+      "routine_unique_urls": 13,
+      "routine_domains": [
+        {
+          "host": "investing.com",
+          "evidence_links": 20
+        },
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 12
+        },
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 12
+        },
+        {
+          "host": "bankofcanada.ca",
+          "evidence_links": 6
+        },
+        {
+          "host": "ishares.com",
+          "evidence_links": 2
+        },
+        {
+          "host": "statcan.gc.ca",
+          "evidence_links": 2
+        },
+        {
+          "host": "nyse.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "blackrock.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/quote/EWC/",
+        "https://stockanalysis.com/etf/ewc/",
+        "https://www.bankofcanada.ca/",
+        "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+        "https://www.bankofcanada.ca/2026/09/global-trade-is-changing-how-the-canadian-economy-works/",
+        "https://www.bankofcanada.ca/2026/10/interest-rate-announcement-and-monetary-policy-report-october-28-2026/",
+        "https://www.bankofcanada.ca/press/upcoming-events/",
+        "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
+        "https://www.blackrock.com/us/individual/products/239615/ishares-msci-canada-etf",
+        "https://www.investing.com/currencies/usd-cad",
+        "https://www.investing.com/etfs/ishares-msci-canada",
+        "https://www.ishares.com/us/products/239615/EWC",
+        "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+        "https://www.nasdaq.com/market-activity/etf/ewc",
+        "https://www.nyse.com/markets/hours-calendars",
+        "https://www.statcan.gc.ca/en/start"
+      ],
+      "public_tool_requested_urls": [
+        "https://ca.finance.yahoo.com/quote/EWC/",
+        "https://finance.yahoo.com/quote/EWC",
+        "https://finance.yahoo.com/quote/EWC/",
+        "https://finance.yahoo.com/quote/EWC/?p=EWC",
+        "https://finance.yahoo.com/quote/EWC?p=EWC",
+        "https://markets.businessinsider.com/etfs/ishares-msci-canada-etf-us4642865095",
+        "https://seekingalpha.com/symbol/EWC",
+        "https://stockanalysis.com/etf/ewc/",
+        "https://stockanalysis.com/stocks/",
+        "https://uk.finance.yahoo.com/quote/EWC/",
+        "https://www.bankofcanada.ca/",
+        "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+        "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-16/",
+        "https://www.bankofcanada.ca/2026/09/global-trade-is-changing-how-the-canadian-economy-works/",
+        "https://www.bankofcanada.ca/2026/10/interest-rate-announcement-and-monetary-policy-report-october-28-2026/",
+        "https://www.bankofcanada.ca/press/upcoming-events/",
+        "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
+        "https://www.barchart.com/etfs-funds/quotes/EWC/overview",
+        "https://www.barchart.com/stocks/quotes/EWC/overview",
+        "https://www.blackrock.com/us/individual/products/239615/ishares-msci-canada-etf",
+        "https://www.cnbc.com/quotes/EWC",
+        "https://www.etf.com/EWC",
+        "https://www.google.com/finance/quote/EWC:NYSEARCA",
+        "https://www.google.com/finance/quote/EWC:NYSEARCA?hl=en",
+        "https://www.investing.com/currencies/usd-cad",
+        "https://www.investing.com/etfs/ishares-msci-canada",
+        "https://www.investing.com/etfs/ishares-msci-canada-index",
+        "https://www.ishares.com/us/products/239615/EWC",
+        "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+        "https://www.marketbeat.com/stocks/NYSEARCA/EWC/",
+        "https://www.marketwatch.com/investing/fund/ewc",
+        "https://www.marketwatch.com/investing/fund/ewc?mod=search_symbol",
+        "https://www.morningstar.com/etfs/arcx/ewc/quote",
+        "https://www.nasdaq.com/market-activity/etf/ewc",
+        "https://www.nyse.com/markets/hours-calendars",
+        "https://www.statcan.gc.ca/en/start",
+        "https://www.tipranks.com/etf/ewc",
+        "https://www.tradingview.com/symbols/AMEX-EWC/",
+        "https://www.wsj.com/market-data/quotes/etf/EWC"
+      ],
+      "observed_inline_search_queries": [
+        "EWC ETF stock price quote"
+      ],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "QQQ-FAST",
+      "looks_for": [
+        "QQQ fiyatı, geçmiş fiyatlar, gün içi kırılım ve başarısız toparlanma",
+        "Nasdaq/teknoloji haberleri, petrol ve makro olayların genel çerçevesi",
+        "Giriş/çıkış, stop ve yeniden test koşulları"
+      ],
+      "routine_evidence_link_count": 24,
+      "routine_unique_urls": 3,
+      "routine_domains": [
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 13
+        },
+        {
+          "host": "investing.com",
+          "evidence_links": 10
+        },
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/markets/stocks/articles/stocks-push-higher-crude-oil-140127737.html",
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://stockanalysis.com/etf/qqq/history/",
+        "https://www.invesco.com/qqq-etf/en/home.html",
+        "https://www.investing.com/etfs/powershares-qqqq",
+        "https://www.nasdaq.com/market-activity/etf/qqq",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq"
+      ],
+      "public_tool_requested_urls": [
+        "https://apnews.com/article/a9a26b9706963afe9bdeda1b2eb1f51d",
+        "https://apnews.com/article/dafbd0c4037ee10e2a9e305f3cfa8e70",
+        "https://finance.yahoo.com/markets/stocks/articles/stocks-push-higher-crude-oil-140127737.html",
+        "https://finance.yahoo.com/quote/QQQ",
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://stockanalysis.com/etf/qqq/history/",
+        "https://stockanalysis.com/stocks/${s",
+        "https://www.barchart.com/etfs-funds/quotes/QQQ/overview",
+        "https://www.benzinga.com/quote/qqq",
+        "https://www.bls.gov/schedule/2026/10_sched.htm",
+        "https://www.cnbc.com/quotes/QQQ",
+        "https://www.eoption.com/morning-preview-october-12-2026/",
+        "https://www.google.com/finance/quote/QQQ:NASDAQ",
+        "https://www.google.com/finance/quote/QQQ:NASDAQ?hl=en",
+        "https://www.invesco.com/qqq-etf/en/home.html",
+        "https://www.investing.com/etfs/powershares-qqqq",
+        "https://www.kiplinger.com/investing/stocks/is-the-stock-market-closed-on-columbus-day",
+        "https://www.marketalleys.com/post/marketalleys-closing-tape-2026-10-09",
+        "https://www.marketbeat.com/stocks/NASDAQ/QQQ/",
+        "https://www.marketwatch.com/investing/fund/qqq",
+        "https://www.nasdaq.com/market-activity/etf/qqq",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq",
+        "https://www.tipranks.com/news/stock-market-today-oct-12-futures-mixed-as-investors-assess-geopolitical-risks",
+        "https://www.tradingview.com/symbols/NASDAQ-QQQ/",
+        "https://www.wsj.com/market-data/quotes/etf/QQQ"
+      ],
+      "observed_inline_search_queries": [
+        "QQQ October 9 2026 Nasdaq stocks October 12 2026",
+        "site.tipranks.com \"October 9, 2026\" \"Oil\" \"QQQ\"",
+        "QQQ stock market October 12 2026 today Nasdaq oil",
+        "site.stockanalysis.com/stocks/ Arista Vertiv Marvell Cadence Synopsys",
+        "site.stockanalysis.com/stocks/ CrowdStrike Palo Alto Datadog ServiceNow Snowflake",
+        "site.stockanalysis.com/stocks/ Eaton GE Vernova Quanta Howmet Rocket Lab",
+        "site.stockanalysis.com/stocks/ Uber Robinhood Coinbase Duolingo Axon"
+      ],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "QQQ-PATIENT",
+      "looks_for": [
+        "QQQ fiyat yapısı ve daha yüksek dip/istikrar",
+        "ETF kapsamı/ağırlıkları/değerleme, büyük bileşenlerin sonuçları",
+        "Fed kararları ve makro takvim; kademeli azaltma ve yeniden giriş"
+      ],
+      "routine_evidence_link_count": 41,
+      "routine_unique_urls": 7,
+      "routine_domains": [
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 13
+        },
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 12
+        },
+        {
+          "host": "investing.com",
+          "evidence_links": 10
+        },
+        {
+          "host": "federalreserve.gov",
+          "evidence_links": 2
+        },
+        {
+          "host": "microsoft.com",
+          "evidence_links": 2
+        },
+        {
+          "host": "invesco.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+        "https://www.invesco.com/qqq-etf/en/about.html",
+        "https://www.invesco.com/qqq-etf/en/home.html",
+        "https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=QQQ",
+        "https://www.investing.com/etfs/powershares-qqqq",
+        "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+        "https://www.nasdaq.com/market-activity/etf/qqq"
+      ],
+      "public_tool_requested_urls": [
+        "https://finance.yahoo.com/quote/QQQ",
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://stockanalysis.com/stocks/${s.toLowerCase(",
+        "https://www.barchart.com/etfs-funds/quotes/QQQ/overview",
+        "https://www.bls.gov/news.release/cpi.htm",
+        "https://www.bls.gov/news.release/cpi.nr0.htm",
+        "https://www.cnbc.com/quotes/QQQ",
+        "https://www.cnbc.com/quotes/QQQ/",
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+        "https://www.fool.com/quote/nasdaq/qqq/",
+        "https://www.google.com/finance/quote/QQQ%3ANASDAQ",
+        "https://www.google.com/finance/quote/QQQ:NASDAQ",
+        "https://www.google.com/finance/quote/QQQ:NASDAQ?hl=en",
+        "https://www.invesco.com/qqq-etf/en/about.html",
+        "https://www.invesco.com/qqq-etf/en/home.html",
+        "https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=QQQ",
+        "https://www.investing.com/etfs/powershares-qqqq",
+        "https://www.marketbeat.com/stocks/NASDAQ/QQQ/",
+        "https://www.marketwatch.com/investing/fund/qqq",
+        "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+        "https://www.nasdaq.com/market-activity/etf/qqq",
+        "https://www.slickcharts.com/symbol/QQQ",
+        "https://www.tradingview.com/symbols/NASDAQ-QQQ/",
+        "https://www.wsj.com/market-data/quotes/etf/QQQ"
+      ],
+      "observed_inline_search_queries": [
+        "site.stockanalysis.com/stocks ANET VRT KLAC LRCX ADI",
+        "site.stockanalysis.com/stocks CDNS SNPS CRWD PANW FTNT",
+        "site.stockanalysis.com/stocks ADBE INTU ISRG DHR ABT",
+        "site.stockanalysis.com/stocks HWM WM RSG ORLY FAST"
+      ],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "TQQQ-FAST",
+      "looks_for": [
+        "TQQQ fiyatı ve QQQ teyidi; dip/tepe/kırılım koşulları",
+        "Günlük 3x hedef, çok günlük bileşik/fiyat yolu riski",
+        "Stop tetik/gerçekleşme farkı, miktar ve risk senaryosu"
+      ],
+      "routine_evidence_link_count": 29,
+      "routine_unique_urls": 5,
+      "routine_domains": [
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 15
+        },
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 12
+        },
+        {
+          "host": "proshares.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://finance.yahoo.com/quote/TQQQ/",
+        "https://finance.yahoo.com/quote/TQQQ/history/",
+        "https://stockanalysis.com/etf/tqqq/",
+        "https://www.nasdaq.com/market-activity/etf/tqqq",
+        "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+        "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"
+      ],
+      "public_tool_requested_urls": [
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://finance.yahoo.com/quote/TQQQ/",
+        "https://finance.yahoo.com/quote/TQQQ/history/",
+        "https://stockanalysis.com/etf/tqqq/",
+        "https://stockanalysis.com/stocks/${s",
+        "https://stockanalysis.com/stocks/${s.toLowerCase(",
+        "https://www.cnbc.com/2026/10/11/stock-market-today-live-updates.html",
+        "https://www.cnbc.com/quotes/TQQQ",
+        "https://www.google.com/finance/quote/TQQQ:NASDAQ",
+        "https://www.investing.com/etfs/proshares-ultrapro-qqq",
+        "https://www.marketwatch.com/investing/fund/tqqq",
+        "https://www.nasdaq.com/market-activity/etf/tqqq",
+        "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule",
+        "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"
+      ],
+      "observed_inline_search_queries": [
+        "site.stockanalysis.com/stocks/ ANET VRT PWR CEG ETN",
+        "site.stockanalysis.com/stocks/ HWM KTOS CRWD PANW DDOG",
+        "site.stockanalysis.com/stocks/ NET NOW UBER HOOD SOFI",
+        "site.stockanalysis.com/stocks/ ISRG NTRA FSLR MPC FCX"
+      ],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "TQQQ-PATIENT",
+      "looks_for": [
+        "TQQQ ve QQQ birlikte toparlanıyor mu; yeni dip/yüksek dip",
+        "Günlük kaldıraç/reset ve bekleme/yeniden giriş koşulları",
+        "Kısmi satış sonrası kalan maruziyet, nakit ve risk bütçesi"
+      ],
+      "routine_evidence_link_count": 30,
+      "routine_unique_urls": 6,
+      "routine_domains": [
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 14
+        },
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 13
+        },
+        {
+          "host": "proshares.com",
+          "evidence_links": 2
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://finance.yahoo.com/quote/TQQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://stockanalysis.com/etf/tqqq/",
+        "https://www.nasdaq.com/market-activity/etf/tqqq",
+        "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"
+      ],
+      "public_tool_requested_urls": [
+        "https://finance.yahoo.com/quote/QQQ/",
+        "https://finance.yahoo.com/quote/TQQQ",
+        "https://finance.yahoo.com/quote/TQQQ/",
+        "https://stockanalysis.com/etf/qqq/",
+        "https://stockanalysis.com/etf/tqqq/",
+        "https://stockanalysis.com/stocks/",
+        "https://stockanalysis.com/stocks/${s.toLowerCase(",
+        "https://www.cnbc.com/quotes/TQQQ",
+        "https://www.google.com/finance/quote/TQQQ:NASDAQ",
+        "https://www.google.com/finance/quote/TQQQ:NASDAQ?hl=en",
+        "https://www.investing.com/etfs/proshares-ultrapro-qqq",
+        "https://www.marketwatch.com/investing/fund/tqqq",
+        "https://www.nasdaq.com/market-activity/etf/tqqq",
+        "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"
+      ],
+      "observed_inline_search_queries": [],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "US-EVENT",
+      "looks_for": [
+        "Bilanço ve konferans tarihleri; EPS/gelir beklenti, gerçekleşen ve rehberlik farkları",
+        "Şirket anlaşmaları, ürün/ortaklık duyuruları ve ölçülebilir gelir katkısı",
+        "Banka/çip/savunma olayları, kısmi kâr alma ve alternatif adaylar"
+      ],
+      "routine_evidence_link_count": 135,
+      "routine_unique_urls": 40,
+      "routine_domains": [
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 120
+        },
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 5
+        },
+        {
+          "host": "investors.micron.com",
+          "evidence_links": 3
+        },
+        {
+          "host": "morganstanley.com",
+          "evidence_links": 2
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "salesforce.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "investor.nvidia.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "about.netflix.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "press.aboutamazon.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://about.netflix.com/en/news/peter-rice-named-netflix-chief-content-officer",
+        "https://finance.yahoo.com/markets/stocks/article/micron-sk-hynix-stocks-fall-as-chinese-memory-maker-announces-progress-in-new-design-123824149.html",
+        "https://finance.yahoo.com/quote/LMT/",
+        "https://finance.yahoo.com/quote/MU/",
+        "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-RTX-Spark-PCs-Available-Today--A-New-Beginning-for-Windows-PCs/default.aspx",
+        "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+        "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
+        "https://press.aboutamazon.com/2026/10/amazon-com-to-webcast-third-quarter-2026-financial-results-conference-call",
+        "https://stockanalysis.com/etf/spy/",
+        "https://stockanalysis.com/stocks/abbv/",
+        "https://stockanalysis.com/stocks/abbv/dividend/",
+        "https://stockanalysis.com/stocks/abbv/history/",
+        "https://stockanalysis.com/stocks/amat/",
+        "https://stockanalysis.com/stocks/amzn/",
+        "https://stockanalysis.com/stocks/amzn/history/",
+        "https://stockanalysis.com/stocks/bac/",
+        "https://stockanalysis.com/stocks/crm/",
+        "https://stockanalysis.com/stocks/crm/history/",
+        "https://stockanalysis.com/stocks/cvx/",
+        "https://stockanalysis.com/stocks/cvx/history/",
+        "https://stockanalysis.com/stocks/ge/",
+        "https://stockanalysis.com/stocks/ice/",
+        "https://stockanalysis.com/stocks/ice/history/",
+        "https://stockanalysis.com/stocks/isrg/",
+        "https://stockanalysis.com/stocks/isrg/history/",
+        "https://stockanalysis.com/stocks/lmt/",
+        "https://stockanalysis.com/stocks/lmt/history/",
+        "https://stockanalysis.com/stocks/lrcx/",
+        "https://stockanalysis.com/stocks/ms/",
+        "https://stockanalysis.com/stocks/ms/history/",
+        "https://stockanalysis.com/stocks/mu/",
+        "https://stockanalysis.com/stocks/nflx/",
+        "https://stockanalysis.com/stocks/nvda/",
+        "https://stockanalysis.com/stocks/nvda/history/",
+        "https://stockanalysis.com/stocks/tjx/",
+        "https://stockanalysis.com/stocks/tjx/history/",
+        "https://stockanalysis.com/stocks/vrt/",
+        "https://www.jpmorganchase.com/ir",
+        "https://www.jpmorganchase.com/ir/events",
+        "https://www.morganstanley.com/press-releases/morgan-stanley-reports-third-quarter-2026",
+        "https://www.nasdaq.com/market-activity/stocks/mu",
+        "https://www.salesforce.com/sales/ai-sales-agent/outbound/"
+      ],
+      "public_tool_requested_urls": [
+        "https://about.netflix.com/en/news/peter-rice-named-netflix-chief-content-officer",
+        "https://apnews.com/article/75c52cd60818e6c8957edfe8f8f535a9",
+        "https://cruisin929.com/2026/10/14/morgan-stanley-profit-rises-on-equity-trading-strength/",
+        "https://finance.yahoo.com/markets/stocks/article/micron-sk-hynix-stocks-fall-as-chinese-memory-maker-announces-progress-in-new-design-123824149.html",
+        "https://finance.yahoo.com/quote/${s",
+        "https://finance.yahoo.com/quote/ICE/",
+        "https://finance.yahoo.com/quote/LMT/",
+        "https://finance.yahoo.com/quote/MU/",
+        "https://investor.cld.tsmc.com/english/quarterly-results/2026/q3",
+        "https://investor.intuitivesurgical.com/investors/",
+        "https://investor.lamresearch.com/events?item=95",
+        "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-RTX-Spark-PCs-Available-Today--A-New-Beginning-for-Windows-PCs/default.aspx",
+        "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+        "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+        "https://investors.broadcom.com/news-releases/news-release-details/broadcom-redefines-ai-infrastructure-industry-leading-networking",
+        "https://investors.lockheedmartin.com/news-releases/news-release-details/lockheed-martin-announces-third-quarter-2026-earnings-results",
+        "https://investors.lockheedmartin.com/news-releases/news-release-details/lockheed-martin-expands-advanced-munitions-manufacturing-texas",
+        "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx",
+        "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
+        "https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Second-Quarter-2026-with-Diluted-EPS-Growth-of-53-Adjusted-Diluted-EPS-Growth-of-60-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/default.aspx",
+        "https://ir.theice.com/press/news-details/2026/ICE-Brent-Options-Reach-Record-Traded-Volume-in-Q3-2026-as-Customers-Manage-Risk-Across-the-Brent-Curve/default.aspx",
+        "https://isrg.gcs-web.com/news-releases/news-release-details/intuitive-announces-second-quarter-earnings-6",
+        "https://jpmorganchaseco.gcs-web.com/news-releases/news-release-details/jpmorganchase-host-third-quarter-2026-earnings-call/",
+        "https://news.lockheedmartin.com/2026-10-13-Lockheed-Martin-and-Avio-Announce-Strategic-Cooperation-Agreement-for-Solid-Rocket-Motor-Production",
+        "https://press.aboutamazon.com/2026/10/amazon-com-to-webcast-third-quarter-2026-financial-results-conference-call",
+        "https://r40.io/news/mu-q4-fy2026-reported-earnings-analysis/",
+        "https://stockanalysis.com/etf/spy/",
+        "https://stockanalysis.com/stocks/",
+        "https://stockanalysis.com/stocks/${s",
+        "https://stockanalysis.com/stocks/${s.toLowerCase(",
+        "https://stockanalysis.com/stocks/abbv/dividend/",
+        "https://stockanalysis.com/stocks/amzn/history/",
+        "https://stockanalysis.com/stocks/crm/history/",
+        "https://stockanalysis.com/stocks/cvx/history/",
+        "https://stockanalysis.com/stocks/isrg/history/",
+        "https://stockanalysis.com/stocks/lmt/",
+        "https://stockanalysis.com/stocks/ms/history/",
+        "https://stockanalysis.com/stocks/mu/",
+        "https://stockanalysis.com/stocks/nvda/history/",
+        "https://uk.marketscreener.com/news/morgan-stanley-profit-rises-on-equity-trading-strength-ce785dd2dc8af522",
+        "https://www.barchart.com/stocks/quotes/ICE/overview",
+        "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+        "https://www.bls.gov/news.release/archives/ppi_10152026.htm",
+        "https://www.bls.gov/news.release/cpi.nr0.htm",
+        "https://www.chevron.com/newsroom/2026/q4/chevron-to-divest-its-ownership-interests-in-hess-midstream-and-dj-basin-crude-midstream-assets",
+        "https://www.cnbc.com/quotes/ICE",
+        "https://www.cnbc.com/quotes/MU",
+        "https://www.demandbase.com/press-release/salesforce-hunter-partner/",
+        "https://www.dol.gov/newsroom/economicdata/ppi_10152026.pdf",
+        "https://www.globenewswire.com/news-release/2026/10/16/3382483/0/en/turkish-airlines-and-cfm-sign-mou-for-more-than-600-leap-1b-engines.html",
+        "https://www.google.com/finance/quote/${s",
+        "https://www.google.com/finance/quote/LMT:NYSE",
+        "https://www.google.com/finance/quote/MU:NASDAQ",
+        "https://www.gurufocus.com/news/9118924/micron-faces-two-new-risks-at-once",
+        "https://www.investing.com/equities/micron-tech",
+        "https://www.investing.com/news/economy-news/bank-earnings-cpi-headline-busy-markets-week-as-sp-500-hovers-near-records-4942657",
+        "https://www.jpmorganchase.com/ir",
+        "https://www.jpmorganchase.com/ir/events",
+        "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+        "https://www.kiplinger.com/investing/stocks/17494/next-week-earnings-calendar-stocks",
+        "https://www.marketscreener.com/quote/stock/INTERCONTINENTAL-EXCHANGE-14931114/",
+        "https://www.marketwatch.com/investing/stock/ice",
+        "https://www.marketwatch.com/investing/stock/mu",
+        "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf",
+        "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf?cid=SM_CORP_TWITTER_MorganStanley_20261014",
+        "https://www.morganstanley.com/about-us-ir/shareholder/3q2026.pdf?download=1",
+        "https://www.morganstanley.com/press-releases/morgan-stanley-reports-third-quarter-2026",
+        "https://www.nasdaq.com/market-activity/stocks/mu",
+        "https://www.piptheory.com/research/jpmorgan-q3-2026-earnings-preview-net-interest-income-rate-hike",
+        "https://www.prnewswire.com/news-releases/us-navy-receives-c-130j-30-super-hercules-to-become-future-tacamo-platform-e-130j-phoenix-ii-302910673.html",
+        "https://www.salesforce.com/sales/ai-sales-agent/outbound/",
+        "https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/jpm-20260630.htm",
+        "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+        "https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/a3q26msearningsrelease.htm",
+        "https://www.tradingview.com/symbols/NYSE-ICE/",
+        "https://www.zacks.com/stock/news/3007167/ms-q3-earnings-beat-estimates-on-equity-trading-and-wealth-growth"
+      ],
+      "observed_inline_search_queries": [
+        "JPMorgan third quarter 2026 earnings October 13 2026 investor relations",
+        "October 12 2026 stocks earnings week banks CPI",
+        "October 12 2026 Broadcom OpenAI agreement announcement",
+        "October 12 2026 JPMorgan earnings preview net interest income",
+        "October 12 2026 stock market today Nvidia Micron earnings guidance",
+        "Micron fiscal 2026 fourth quarter results September 2026 revenue guidance",
+        "October 12 2026 Micron CXMT denser chip design competition stock",
+        "October 12 2026 Micron buyback 35.16 billion",
+        "October 12 2026 Micron CXMT memory competition latest stock",
+        "site.morganstanley.com October 14 2026 third quarter 3.03 20.3 earnings",
+        "site.lockheedmartin.com October 13 2026 Avio solid rocket motors",
+        "Morgan Stanley October 14 2026 profit rises equity trading 20.3 3.03 Reuters",
+        "site.cnbc.com/2026/10/14 morgan stanley earnings q3 2026",
+        "site.chevron.com October 2026 Hess Midstream divest DJ Basin October 7",
+        "site.bls.gov/news.release/archives/cpi_10142026 0.6 3.7",
+        "site.investor.tsmc.com 2026 third quarter 763.06 fourth quarter outlook October 15",
+        "site.bls.gov news release ppi October 15 2026 September",
+        "Demandbase Named Flagship Data Partner Hunter Salesforce October 15 2026",
+        "site.salesforce.com Hunter outbound sales agent October 2026",
+        "site.news.lockheedmartin.com \"Oct. 16, 2026\" \"C-130J-30\"",
+        "site.news.lockheedmartin.com \"October 14, 2026\" Hadrian Texas",
+        "site.federalreserve.gov monetarypolicy October 27 28 2026",
+        "site.news.lockheedmartin.com 2026 October 16 C-130J-30 Navy Phoenix",
+        "site.investors.vertiv.com October 2026 third quarter 28 results",
+        "site.investors.lamresearch.com 2026 October 21 conference",
+        "site.morganstanley.com 2026 third quarter earnings October 14 3.03 20.3",
+        "site.investor.salesforce.com October 2026 Hunter guidance",
+        "site.ir.nvidia.com October 16 2026 RTX Spark",
+        "site.ir.theice.com October 13 2026 Brent Options Record Q3",
+        "site.isrg.intuitive.com 2026 second quarter results procedures October 20",
+        "site.geaerospace.com October 16 2026 Turkish Airlines CFM 600 LEAP MOU",
+        "site.netflix.com October 16 2026 Peter Rice Bela layoffs",
+        "site.ir.aboutamazon.com 2026 October 15 third quarter 2026 conference call October 29",
+        "site.investors.lockheedmartin.com 2026 third quarter results October 22 webcast"
+      ],
+      "transcript_files_examined": 2
+    },
+    {
+      "code": "US-FAST",
+      "looks_for": [
+        "Anlık fiyat, günlük değişim, açılış, gün içi dip/tepe ve önceki kapanış",
+        "Teknoloji/donanım/yazılım göreli gücü, haber katalizörü ve yeniden giriş koşulları",
+        "Pozisyon yoğunlaşması, stop/limit durumu, nakit ve gerçekleşme makbuzları"
+      ],
+      "example_queries": [
+        "October 12 2026 US stocks Nvidia AMD news market",
+        "Amazon Decart October 12 2026 7 billion acquisition Reuters"
+      ],
+      "routine_evidence_link_count": 113,
+      "routine_unique_urls": 20,
+      "routine_domains": [
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 87
+        },
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 26
+        }
+      ],
+      "recorded_urls": [
+        "https://finance.yahoo.com/markets/stocks/articles/meta-stock-rises-27-september-115455631.html",
+        "https://finance.yahoo.com/quote/AMZN/",
+        "https://finance.yahoo.com/quote/CRM/",
+        "https://finance.yahoo.com/quote/FSLR/",
+        "https://finance.yahoo.com/quote/GOOGL/",
+        "https://finance.yahoo.com/quote/LLY/",
+        "https://finance.yahoo.com/quote/META/",
+        "https://finance.yahoo.com/quote/MU/",
+        "https://finance.yahoo.com/quote/NVDA/",
+        "https://finance.yahoo.com/quote/RTX/",
+        "https://finance.yahoo.com/quote/UBER/",
+        "https://finance.yahoo.com/quote/VRT/",
+        "https://stockanalysis.com/stocks/crm/",
+        "https://stockanalysis.com/stocks/fslr/",
+        "https://stockanalysis.com/stocks/lly/",
+        "https://stockanalysis.com/stocks/meta/",
+        "https://stockanalysis.com/stocks/nvda/",
+        "https://stockanalysis.com/stocks/rtx/",
+        "https://stockanalysis.com/stocks/uber/",
+        "https://stockanalysis.com/stocks/vrt/",
+        "https://www.nasdaq.com/market-activity/stocks/nvda",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq"
+      ],
+      "public_tool_requested_urls": [
+        "https://apnews.com/article/5d0f953dbf96febb0690c1aef23fa8a9",
+        "https://au.investing.com/news/economy-news/wall-st-futures-gain-as-oil-slips-telecoms-pressured-by-spacex-spectrum-deal-4681576",
+        "https://finance.yahoo.com/markets/stocks/articles/meta-stock-rises-27-september-115455631.html",
+        "https://finance.yahoo.com/quote/",
+        "https://finance.yahoo.com/quote/${s",
+        "https://finance.yahoo.com/quote/AMZN/",
+        "https://finance.yahoo.com/quote/META/",
+        "https://finance.yahoo.com/quote/NVDA/",
+        "https://markets.financialcontent.com/stocks/quote?Symbol=NVDA",
+        "https://stockanalysis.com/stocks/${s",
+        "https://stockanalysis.com/stocks/${s.toLowerCase(",
+        "https://stockanalysis.com/stocks/crm/",
+        "https://stockanalysis.com/stocks/fslr/",
+        "https://stockanalysis.com/stocks/meta/",
+        "https://stockanalysis.com/stocks/nvda/",
+        "https://stockanalysis.com/stocks/uber/",
+        "https://stockanalysis.com/stocks/vrt/",
+        "https://www.barchart.com/stocks/quotes/NVDA/overview",
+        "https://www.boursorama.com/bourse/actualites/amazon-en-pourparlers-pour-racheter-la-start-up-decart-pour-7-mds-wsj-d9e828bc3abc41fdcac1d51bafa6dc8d",
+        "https://www.cnbc.com/quotes/${s",
+        "https://www.cnbc.com/quotes/META",
+        "https://www.cnbc.com/quotes/VRT",
+        "https://www.fidelity.com/news/article/us-markets/202610091600RTRSNEWSCOMBINED_L6N45V10L_1",
+        "https://www.google.com/finance/beta/quote/META%3ANASDAQ?hl=en&window=5D",
+        "https://www.google.com/finance/quote/",
+        "https://www.google.com/finance/quote/META:NASDAQ",
+        "https://www.google.com/finance/quote/NVDA:NASDAQ?hl=en",
+        "https://www.investing.com/equities/facebook-inc",
+        "https://www.investing.com/equities/facebook-inc-historical-data",
+        "https://www.investing.com/equities/nvidia-corp",
+        "https://www.ksl.com/article/51635095/amazon-in-talks-to-buy-ai-startup-decart-for-around-7-billion-wsj-reports",
+        "https://www.marketbeat.com/stocks/NASDAQ/META/",
+        "https://www.marketbeat.com/stocks/NASDAQ/NVDA/",
+        "https://www.marketwatch.com/investing/stock/nvda",
+        "https://www.nasdaq.com/market-activity/stocks/nvda",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq",
+        "https://www.tradingview.com/symbols/NASDAQ-NVDA/",
+        "https://www.zacks.com/stock/quote/NVDA"
+      ],
+      "observed_inline_search_queries": [
+        "October 12 2026 US stocks Nvidia AMD news market",
+        "October 9 2026 stock market Reuters technology stocks",
+        "Amazon Decart October 12 2026 7 billion acquisition Reuters",
+        "October 12 2026 Meta stocks rises AI news",
+        "October 12 2026 US stocks midday Reuters",
+        "site:finance.yahoo.com \"Muse\" \"73%\"",
+        "META stock quote investing October 12 2026",
+        "\"Meta\" \"73%\" \"Muse\" October 12 2026"
+      ],
+      "transcript_files_examined": 3
+    },
+    {
+      "code": "US-PATIENT",
+      "looks_for": [
+        "Gelir, EPS, faaliyet kârı, nakit akışı, CapEx ve serbest nakit akışı",
+        "Nakit, borç, bilanço dayanıklılığı, değerleme çarpanları",
+        "Şirket kalitesi, sermaye harcaması, yaklaşan sonuçlar ve kısmi kâr alma"
+      ],
+      "routine_evidence_link_count": 121,
+      "routine_unique_urls": 29,
+      "routine_domains": [
+        {
+          "host": "stockanalysis.com",
+          "evidence_links": 112
+        },
+        {
+          "host": "finance.yahoo.com",
+          "evidence_links": 3
+        },
+        {
+          "host": "microsoft.com",
+          "evidence_links": 3
+        },
+        {
+          "host": "abc.xyz",
+          "evidence_links": 1
+        },
+        {
+          "host": "nasdaq.com",
+          "evidence_links": 1
+        },
+        {
+          "host": "about.netflix.com",
+          "evidence_links": 1
+        }
+      ],
+      "recorded_urls": [
+        "https://abc.xyz/investor/",
+        "https://about.netflix.com/en/news/peter-rice-named-netflix-chief-content-officer",
+        "https://finance.yahoo.com/quote/GOOGL/",
+        "https://finance.yahoo.com/quote/MSFT/",
+        "https://stockanalysis.com/stocks/abt/",
+        "https://stockanalysis.com/stocks/adp/",
+        "https://stockanalysis.com/stocks/amzn/",
+        "https://stockanalysis.com/stocks/amzn/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/amzn/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/azo/",
+        "https://stockanalysis.com/stocks/crm/",
+        "https://stockanalysis.com/stocks/googl/",
+        "https://stockanalysis.com/stocks/googl/financials/",
+        "https://stockanalysis.com/stocks/googl/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/ice/",
+        "https://stockanalysis.com/stocks/msft/",
+        "https://stockanalysis.com/stocks/msft/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/nflx/",
+        "https://stockanalysis.com/stocks/nflx/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/nflx/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/nvda/",
+        "https://stockanalysis.com/stocks/pgr/",
+        "https://stockanalysis.com/stocks/spgi/",
+        "https://stockanalysis.com/stocks/veev/",
+        "https://stockanalysis.com/stocks/wm/",
+        "https://www.microsoft.com/en-us/Investor",
+        "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq"
+      ],
+      "public_tool_requested_urls": [
+        "https://abc.xyz/investor/",
+        "https://about.netflix.com/en/news/peter-rice-named-netflix-chief-content-officer",
+        "https://ae.marketscreener.com/news/progressive-reports-september-2026-results-ce785dd2dc81f121",
+        "https://finance.yahoo.com/quote/GOOGL/",
+        "https://finance.yahoo.com/quote/MSFT/",
+        "https://finviz.com/news/402384/progressive-reports-september-2026-results",
+        "https://investors.progressive.com/financials/financial-news-releases/news-details/2026/Progressive-Reports-September-2026-Results/default.aspx",
+        "https://ir.veeva.com/news/news-details/2026/IQVIA-Selects-Veeva-Clinical-Operations-Applications/default.aspx",
+        "https://stockanalysis.com/stocks/",
+        "https://stockanalysis.com/stocks/${s",
+        "https://stockanalysis.com/stocks/abt/",
+        "https://stockanalysis.com/stocks/abtt/",
+        "https://stockanalysis.com/stocks/adp/",
+        "https://stockanalysis.com/stocks/amzn/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/amzn/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/anet/",
+        "https://stockanalysis.com/stocks/azo/",
+        "https://stockanalysis.com/stocks/cme/",
+        "https://stockanalysis.com/stocks/ctas/",
+        "https://stockanalysis.com/stocks/dhr/",
+        "https://stockanalysis.com/stocks/fast/",
+        "https://stockanalysis.com/stocks/googl/financials/",
+        "https://stockanalysis.com/stocks/googl/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/ice/",
+        "https://stockanalysis.com/stocks/isrg/",
+        "https://stockanalysis.com/stocks/low/",
+        "https://stockanalysis.com/stocks/mco/",
+        "https://stockanalysis.com/stocks/msft/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/nflx/financials/balance-sheet/",
+        "https://stockanalysis.com/stocks/nflx/financials/cash-flow-statement/",
+        "https://stockanalysis.com/stocks/odfl/",
+        "https://stockanalysis.com/stocks/orly/",
+        "https://stockanalysis.com/stocks/pgr/",
+        "https://stockanalysis.com/stocks/rop/",
+        "https://stockanalysis.com/stocks/rsg/",
+        "https://stockanalysis.com/stocks/spgi/",
+        "https://stockanalysis.com/stocks/veev/",
+        "https://stockanalysis.com/stocks/wm/",
+        "https://www.bls.gov/schedule/2026/home.htm",
+        "https://www.investing.com/news/stock-market-news/netflix-names-former-disney-executive-rice-as-new-content-chief-as-bajaria-departs-4952796",
+        "https://www.microsoft.com/en-us/Investor",
+        "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+        "https://www.nasdaq.com/stock-market-trading-hours-for-nasdaq",
+        "https://www.sec.gov/Archives/edgar/data/80661/000008066126000367/pgr202609ex99earningsrelea.htm",
+        "https://www.stocktitan.net/news/PGR/progressive-reports-september-2026-mj1g9gn61jp9.html",
+        "https://www.veeva.com/resources/iqvia-selects-veeva-clinical-operations-applications/"
+      ],
+      "observed_inline_search_queries": [
+        "\"Progressive Reports September 2026 Results\"",
+        "site.investors.progressive.com \"September 2026\" results",
+        "site.veeva.com \"IQVIA Selects Veeva Clinical\"",
+        "Progressive September 2026 results combined ratio 2026 October 14",
+        "Progressive September 2026 complete earnings release pdf",
+        "Netflix October 16 2026 content shake up leadership programming"
+      ],
+      "transcript_files_examined": 2
+    }
+  ],
+  "shared_research": {
+    "bundles": 12,
+    "findings_by_status": {
+      "missing": 22,
+      "single_source": 29,
+      "two_sources": 7,
+      "conflicting": 2
+    },
+    "source_references": 115,
+    "captured_references": 50,
+    "errors": {
+      "source_read_failed_502": 59,
+      "excerpt_not_in_read_content": 6
+    },
+    "references": [
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "US",
+        "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "US",
+        "url": "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T16:01:28.197841+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/EWC",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "US",
+        "url": "https://www.jpmorganchase.com/ir/events",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "QQQ",
+        "url": "https://www.bls.gov/news.release/cpi.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "QQQ",
+        "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "TQQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/etfs/summary.asp?symbol=TQQQ",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/2026/10/interest-rate-announcement-and-monetary-policy-report-october-28-2026/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-12T17:05:33.707745+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/EWC",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "US",
+        "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "US",
+        "url": "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "QQQ",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067839/000110465925123273/tm2529177d1_485bpos.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/2026/10/interest-rate-announcement-and-monetary-policy-report-october-28-2026/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/2026/10/interest-rate-announcement-and-monetary-policy-report-october-28-2026/",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-14T14:01:16.841916+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/uk/professionals/en/products/239615/ishares-msci-canada-etf",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "US",
+        "url": "https://investor.tsmc.com/chinese/quarterly-results/teleconference",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "US",
+        "url": "https://apnews.com/article/3985019a54c82421e6112fb57baba048",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "TQQQ",
+        "url": "https://prod.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-14T19:01:47.395038+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/literature/fact-sheet/ewc-ishares-msci-canada-etf-fund-fact-sheet-en-us.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "US",
+        "url": "https://fred.stlouisfed.org/releases/calendar?rid=188&y=2026",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "US",
+        "url": "https://investor.tsmc.com/japanese/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "US",
+        "url": "https://www.investing.com/news/stock-market-news/tsmc-q3-profit-jumps-69-to-record-beating-expectations-4950551",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf?printable=true",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T14:01:16.426875+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "US",
+        "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-15T19:01:13.540729+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf?printable=true",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "US",
+        "url": "https://pr.tsmc.com/japanese/news/3346",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "US",
+        "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/2025/08/bank-canada-publishes-2026-schedule-policy-interest-rate-announcements-other-major-publications/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T14:01:25.448366+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/EWC",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "US",
+        "url": "https://investor.apple.com/investor-relations/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "US",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "US",
+        "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--october-2026-.html",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/hk/en/investment-ideas/press-and-media/2025/invesco-qqq-shareholders-vote-to-approve-modernization.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "TQQQ",
+        "url": "https://www.sec.gov/Archives/edgar/data/1174610/000117461026001035/f46111d1.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "EWC",
+        "url": "https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--october-2026-.html",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T15:01:20.882913+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/literature/fact-sheet/ewc-ishares-msci-canada-etf-fund-fact-sheet-en-us.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "US",
+        "url": "https://particle.news/story/apple-schedules-q4-2026-earnings-for-november-2",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "US",
+        "url": "https://www.marketbeat.com/stocks/NASDAQ/AAPL/earnings/",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/news.release/empsit.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T16:01:19.196298+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "US",
+        "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "US",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026064366/exhibit991111111.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/news.release/eci.nr0.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "US",
+        "url": "https://fred.stlouisfed.org/releases/calendar?m=&ob=rd&od=asc&rid=11&ve=2026-12-31&vs=2026-01-01&y=",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "QQQ",
+        "url": "https://www.federalreserve.gov/monetarypolicy.htm",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/about.html?gclsrc=3p.ds",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "TQQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/etfs/summary.asp?symbol=TQQQ",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "EWC",
+        "url": "https://jmmresearch.com/events/series/bank-of-canada-rate-announcement/",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/EWC",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T17:01:10.739078+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/uk/professionals/en/products/239615/ewc",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "US",
+        "url": "https://investor.apple.com/investor-relations/default.aspx",
+        "captured_evidence": false,
+        "error": "excerpt_not_in_read_content"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "QQQ",
+        "url": "https://www.schwab.wallst.com/Prospect/Research/mutualfunds/Summary.asp?symbol=qqq",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/globalassets/proshares/prospectuses/tqqq_summary_prospectus.pdf",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T18:01:12.138729+00:00",
+        "category": "EWC",
+        "url": "https://www.ishares.com/us/products/239615/ishares-msci-canada-etf?printable=true",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "US",
+        "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "US",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026064366/exhibit991111111.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/schedule/2026/",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "US",
+        "url": "https://www.bls.gov/news.release/eci.htm",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/market-outlook/whats-new-about-qqq.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "QQQ",
+        "url": "https://www.invesco.com/qqq-etf/en/home.html",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "TQQQ",
+        "url": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq",
+        "captured_evidence": true,
+        "error": null
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "TQQQ",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+        "captured_evidence": false,
+        "error": "source_read_failed_502"
+      },
+      {
+        "as_of": "2026-10-16T19:01:01.849672+00:00",
+        "category": "EWC",
+        "url": "https://www.bankofcanada.ca/press/upcoming-events/",
+        "captured_evidence": true,
+        "error": null
+      }
+    ]
+  },
+  "backend_price_sources": [
+    "stockanalysis.com",
+    "finance.yahoo.com",
+    "webull.com"
+  ],
+  "read_source_allowlist": [
+    "stockanalysis.com",
+    "finance.yahoo.com",
+    "webull.com",
+    "nasdaq.com",
+    "nasdaqtrader.com",
+    "nyse.com",
+    "marketwatch.com",
+    "investing.com",
+    "reuters.com",
+    "apnews.com",
+    "cnbc.com",
+    "sec.gov",
+    "federalreserve.gov",
+    "bls.gov",
+    "bea.gov",
+    "federalregister.gov",
+    "ustr.gov",
+    "bis.gov",
+    "bis.doc.gov",
+    "commerce.gov",
+    "invesco.com",
+    "proshares.com",
+    "ishares.com",
+    "blackrock.com",
+    "bankofcanada.ca",
+    "statcan.gc.ca",
+    "statcan.ca",
+    "sedarplus.ca",
+    "cbc.ca",
+    "canada.ca",
+    "dtcc.com",
+    "nvidia.com",
+    "apple.com",
+    "microsoft.com",
+    "broadcom.com",
+    "amd.com",
+    "micron.com",
+    "oracle.com",
+    "salesforce.com",
+    "cisco.com",
+    "qualcomm.com",
+    "appliedmaterials.com",
+    "palantir.com",
+    "abc.xyz",
+    "meta.com",
+    "fb.com",
+    "netflix.net",
+    "netflix.com",
+    "thewaltdisneycompany.com",
+    "verizon.com",
+    "amazon.com",
+    "aboutamazon.com",
+    "tesla.com",
+    "homedepot.com",
+    "mcdonalds.com",
+    "bookingholdings.com",
+    "walmart.com",
+    "costco.com",
+    "pg.com",
+    "coca-colacompany.com",
+    "pepsico.com",
+    "berkshirehathaway.com",
+    "jpmorganchase.com",
+    "bankofamerica.com",
+    "wellsfargo.com",
+    "goldmansachs.com",
+    "morganstanley.com",
+    "visa.com",
+    "mastercard.com",
+    "lilly.com",
+    "jnj.com",
+    "abbvie.com",
+    "merck.com",
+    "unitedhealthgroup.com",
+    "thermofisher.com",
+    "caterpillar.com",
+    "geaerospace.com",
+    "ge.com",
+    "rtx.com",
+    "up.com",
+    "exxonmobil.com",
+    "chevron.com",
+    "linde.com",
+    "nexteraenergy.com",
+    "americantower.com"
+  ],
+  "key_findings": [
+    "All 722 captured evidence rows lack parsed published_at; observed_at exists and is not publication time.",
+    "22 of 60 shared research findings are marked missing; 59 source references record source_read_failed_502 and 6 excerpt mismatches. These are collector-path outcomes, not proof the target server itself returned HTTP 502.",
+    "Routine reading concentrates on Yahoo/StockAnalysis and ETF pages; shared research repeatedly falls back to static fund documents when event sources fail.",
+    "Native live web search has broader results than the read_source collector allowlist.",
+    "A QQQ quote capture on 2026-10-16 contained an anomalous Yahoo value and failed three-source agreement; historical feeds need typed instrument/price fields and validation.",
+    "Native public tool transcripts include clock__curr_time requests; accelerated replay must control time tools as well as the date supplied in the prompt."
+  ],
+  "proposed_replay_datasets": [
+    {
+      "kind": "intraday_prices",
+      "priority": "pilot_required",
+      "fields": [
+        "instrument_id",
+        "timestamp_utc",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "session",
+        "currency",
+        "source",
+        "adjustment_state"
+      ],
+      "notes": "Saatlik kararlar arasındaki limit/stop yürütmesi için dakika verisi planlanır; aynı bardaki sıralama bilinmiyorsa açık ve tutarlı gerçekleşme varsayımı gerekir. Gerçek TQQQ serisi kullanılmalı; QQQ getirisini tüm dönem için üçe katlamak yerine fonun kendi fiyatı esas alınmalı."
+    },
+    {
+      "kind": "instrument_history",
+      "priority": "pilot_required",
+      "fields": [
+        "stable_instrument_id",
+        "ticker_aliases_with_validity",
+        "exchange",
+        "currency",
+        "listed_at",
+        "delisted_at",
+        "sector"
+      ],
+      "notes": "50 sabit hisse + 67 ayrı izleme hissesi + 3 ETF mevcut araştırma kapsamıdır; Kanada bileşenleri ve diğer yeni adaylar ayrıca aranabilir. Tarihsel başlangıç evreni bugünkü kazananlara göre seçilmemeli."
+    },
+    {
+      "kind": "financial_statements",
+      "priority": "pilot_required",
+      "fields": [
+        "period_end",
+        "filed_at",
+        "first_available_at",
+        "revenue",
+        "eps",
+        "operating_income",
+        "operating_cash_flow",
+        "capex",
+        "free_cash_flow",
+        "cash",
+        "debt",
+        "shares",
+        "restatement_version"
+      ],
+      "notes": "Dönem bitişi yayın zamanı değildir. Sonradan düzeltilmiş rapor veya bugünkü TTM/değerleme geçmişe taşınmamalı."
+    },
+    {
+      "kind": "news_and_events",
+      "priority": "pilot_required",
+      "fields": [
+        "title",
+        "body",
+        "published_at",
+        "updated_at",
+        "first_available_at",
+        "source_url",
+        "origin_id",
+        "instrument_links",
+        "event_time",
+        "evidence_status",
+        "excerpt"
+      ],
+      "notes": "Aynı ajans kopyaları tek köken sayılır. Başlık görülmesi tam gövde okunması olarak sunulmaz."
+    },
+    {
+      "kind": "earnings_and_expectations",
+      "priority": "important_gap",
+      "fields": [
+        "calendar_as_of",
+        "scheduled_at",
+        "released_at",
+        "eps_consensus_as_of",
+        "revenue_consensus_as_of",
+        "actual_eps",
+        "actual_revenue",
+        "guidance"
+      ],
+      "notes": "Beklenti-gerçekleşen karşılaştırması için o anda var olan analist beklentisi gerekir; tarihsel konsensüs yoksa eksik olarak kalır."
+    },
+    {
+      "kind": "macro_and_fx",
+      "priority": "pilot_required",
+      "fields": [
+        "series_id",
+        "observation_period",
+        "release_at",
+        "vintage_as_of",
+        "actual",
+        "prior_as_known_then",
+        "consensus_if_available",
+        "rate_decision",
+        "usd_cad"
+      ],
+      "notes": "Fed/BLS/BEA, Bank of Canada ve Statistics Canada; revize nihai seri yerine o tarihteki ilk bilinebilir sürüm gerekir."
+    },
+    {
+      "kind": "fund_and_corporate_actions",
+      "priority": "pilot_required",
+      "fields": [
+        "holdings_as_of",
+        "sector_weights_as_of",
+        "expense_ratio_valid_from",
+        "daily_leverage_objective",
+        "split_effective_at",
+        "dividend_ex_at",
+        "dividend_pay_at",
+        "cash_amount"
+      ],
+      "notes": "Invesco/ProShares/iShares fon belgeleri, bölünme ve temettü kayıtları; ayarlanmış fiyatla temettü nakdinin iki kere sayılması önlenmeli."
+    },
+    {
+      "kind": "account_and_learning",
+      "priority": "already_internal",
+      "fields": [
+        "virtual_time",
+        "cash_available",
+        "cash_unsettled",
+        "positions",
+        "orders",
+        "fills",
+        "fees",
+        "receipts",
+        "memory",
+        "strategy_versions",
+        "learning_application"
+      ],
+      "notes": "Bu kayıtları dışarıdan toplamıyoruz; simülasyon motoru üretir. Her test temiz başlangıç durumuyla açılır ve yalnız test içinde geçmişe doğru öğrenir."
+    }
+  ],
+  "proposed_replay_interfaces": [
+    "clock/current_time returns virtual_time; real host time and live search must not leak into replay decisions",
+    "search_archive(query, as_of=virtual_time, symbols, topics)",
+    "read_source(original_url_or_document_id, as_of=virtual_time)",
+    "quote_and_history(instrument_id, through=virtual_time)",
+    "calendar(as_known_at=virtual_time)",
+    "existing scoped account/memory/learning tools backed by isolated test state"
+  ],
+  "pilot_sequence": [
+    "Define historical universe, warmup period, and the first 1–3 month test interval.",
+    "Import timestamped price, filing, news, event, fund and FX samples; measure missing timestamps and document coverage before running models.",
+    "Replace unrestricted live web with historical search/source adapters and preserve source provenance, missing-data labels and anonymous identity mappings.",
+    "Run the same recorded model requests against the archive and classify answered/partially answered/missing requests.",
+    "Only then run the accelerated decision/execution/learning loop; keep a separate unseen evaluation period."
+  ]
+}
