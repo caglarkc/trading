@@ -744,3 +744,31 @@ En fazla 12 sabit kimlikli kuralda önceki ve güncel yöntem, neden, kaynak iş
 Her rutin karardan önce bekleyen öğrenme kontrolü yapılır. Karar girdisine ayrı `learning` kaydı eklenir; `learning_application` çıktısında doğru sürüm, kullanılan etkin kural kimlikleri ve somut uygulama açıklaması zorunludur. Sürüm/kural uyuşmazlığı emir gönderiminden önce reddedilir. Strateji kaydı sıradan hafıza veya makbuz özetinin üzerine yazılmasıyla kaybolmaz. Değerlendirme, aynı cüzdan kapsamındaki yeni ve sınırlı bağlamlı çağrıda çalışır; web/MCP ve işlem yetkisi yoktur, mevcut yatırım konuşmasının session ID'sini değiştirmez. Bu yöntem model ağırlıklarını yeniden eğitmez; kalıcı kayıtlarla karar uyarlaması sağlar. Nakit, varlık yetkisi, fiyat doğrulaması ve emir kuralları değişmez.
 
 Kontrol: `deploy/learning-report.py` sunucuda son strateji sürümlerini, değerlendirme kapsamını ve bekleyen satış sayısını okur; `--full` tam kaydedilmiş raporları gösterir. Yerel Go testleri ve ayrı PostgreSQL veritabanında muhasebe doğruluğu, kısmi satış, sürüm tekilliği/değişmezliği, cüzdan izolasyonu, eski iş kilidi reddi ve karar-kural eşleşmesi test edilmiştir.
+
+
+## 18 Ekim 2026: hızlandırılmış tarihsel test için kaynak envanteri
+
+12–16 Ekim flow kayıtları, sekiz cüzdanın halka açık araştırma araç çağrıları, `decision_evidence` ve 12 ortak araştırma paketi incelendi. Ayrıntılı URL, sorgu ve veri gereksinimi envanteri `research/data-source-inventory-2026-10-18.json` içindedir. Bu çalışma planlama/okuma envanteridir; mevcut işlem servisinin davranışı değiştirilmedi ve tarihsel veri alımına başlanmadı.
+
+| Cüzdan | Rutin oturum kaynak bağlantısı | Fiilen yoğunlaştığı veri/kaynaklar |
+|---|---:|---|
+| US-FAST | 113 | Yahoo 87, StockAnalysis 26; pozisyon fiyatı, gün içi dip/tepe, göreli güç ve haber fırsatları |
+| US-EVENT | 135 | StockAnalysis 120; Yahoo, Micron/Morgan Stanley/Nvidia/Salesforce/Amazon IR; bilanço, rehberlik ve şirket olayları |
+| US-PATIENT | 121 | StockAnalysis 112; Microsoft/Alphabet/Netflix; finansal tablolar, nakit üretimi, borç ve değerleme |
+| QQQ-FAST | 24 | StockAnalysis, Investing, Yahoo; QQQ fiyat/geçmiş/kırılım ve makro/teknoloji çerçevesi |
+| QQQ-PATIENT | 41 | StockAnalysis, Yahoo, Investing, Fed, Microsoft, Invesco; fiyat istikrarı ve temel/makro teyit |
+| TQQQ-FAST | 29 | Yahoo, StockAnalysis, ProShares; TQQQ/QQQ fiyatı, günlük 3x ve koşullu emir riski |
+| TQQQ-PATIENT | 30 | Yahoo, StockAnalysis, ProShares; TQQQ ve QQQ birlikte toparlanma, kalan pozisyon ve risk |
+| EWC-BALANCED | 57 | Investing, Yahoo, StockAnalysis, Bank of Canada, Statistics Canada, iShares; EWC, bankalar/enerji/Shopify ve USD/CAD |
+
+550 bağlantı, rutin kararların kaydedilmiş kaynak okumalarıyla ilişkisidir; benzersiz HTTP isteği veya birbirinden farklı sayfa sayısı değildir. Probe, ilk zorunlu tahsis ve ilk 50/20 hisse araştırmaları ayrı tutulur. Araç metinlerinden çıkarılan açık arama sorguları eksik alt sınırdır; değişkenlerle oluşturulan sorgular sayılmayabilir. İstenen URL gövdesinin başarıyla okunduğunu kanıtlamaz. Yerel `read_source` izin listesi ile modelin genel web araması farklı erişim yollarıdır. Backend fiyat yürütmesi ise StockAnalysis/Yahoo/Webull üçlüsünü kullanır.
+
+Kritik eksikler: 722 evidence kaydında ayrıştırılmış `published_at` yoktur; `observed_at` vardır. Ortak 60 bulgunun 22'si missing, 29'u single_source, 7'si two_sources, 2'si conflicting durumundadır. 115 kaynak referansının 50'si yakalanmış kanıta bağlanmış; 59'u `source_read_failed_502`, 6'sı alıntı-gövde uyuşmazlığıdır. 502 etiketi collector hattındaki sonuçtur; tek başına hedef sitenin HTTP 502 verdiğini kanıtlamaz. Başarılı ortak kaynaklarda statik fon belgeleri yoğun olduğu için veri alımı yalnız başarılı mevcut sayfalara göre tasarlanmamalı. Fiyat ayrıştırmasında yanlış rakam seçimi de gözlenmiştir; tarihsel veri sayısal alan/varlık kimliğiyle doğrulanmalıdır.
+
+Mevcut araştırma evreni 50 sabit ABD hissesi, sekiz adet 20'lik listenin birleşimindeki 67 farklı ek ABD hissesi ve QQQ/TQQQ/EWC'den oluşur. Kanada bileşenleri ve ileride seçilebilecek adaylar bunun dışına çıkabilir. Tüm modellerin ilk 50/20 taraması yapılmıştır; bu, her saat bütün piyasayı yeniden taradıkları anlamına gelmez.
+
+Planlanan veri katmanları: (1) dakika OHLCV ve seans bilgileri; (2) tarihsel enstrüman kimlikleri/kotasyon geçmişi; (3) finansal tablolar ve o tarihte bilinen sürümleri; (4) haber/basın duyurusu gövdeleri ve ilk yayın/güncelleme zamanları; (5) bilanço takvimi, o anki konsensüs, gerçekleşen ve rehberlik; (6) revizyon geçmişli ABD/Kanada makro verileri ve USD/CAD; (7) tarihsel fon bileşenleri, ağırlıkları, masrafları, bölünme ve temettüler; (8) motorun üreteceği ayrı hesap/emir/makbuz/hafıza/strateji kayıtları. Saatlik kararlar arasındaki stop/limit yürütmesi için dakika verisi planlanır; aynı bardaki sıra bilinmiyorsa varsayım açık olmalı. Finansal dönem sonu yayın zamanı değildir; bugünkü TTM, ileri F/K veya düzeltilmiş makro veri geçmişe taşınamaz. Konsensüs arşivi yoksa sürpriz uydurulmaz.
+
+Tek ortak tarihsel veri arşivi ve sekiz ayrı cüzdan durumu önerilir. Model tarafında güncel web yerine `search_archive`, as-of `read_source`, fiyat/geçmiş ve takvim araçları verilir. Her sorgu sanal zamana göre filtrelenir; kaynak kökeni ve eksik/çelişkili bilgi etiketleri korunur. Yerel saat sorguları da sanal saate bağlanmalıdır; native kayıtlarda `clock__curr_time` kullanımı görülmüştür. İsim anonimleştirmesi URL, metin, ticker ve enstrüman kimliklerinde tutarlı olmalıdır. Arşiv kapsamı yetersizliği strateji başarısızlığı diye gizlenmemelidir.
+
+Sonraki adım: ilk 1–3 aylık test dönemi, başlangıç evreni ve başlangıç öncesi geçmiş penceresini belirlemek; bu sekiz veri katmanından örnekleri alıp zaman ve içerik kapsamını ölçmek; kaydedilmiş gerçek sorguları arşiv adaptöründe yanıtlanabilir/kısmi/eksik diye sınamak. Ardından hızlandırılmış karar–emir–öğrenme döngüsüne geçilir. Bu aşamada veri sağlayıcı seçimi ve tarihsel kapsama/erişim koşulları henüz doğrulanmış değildir.
