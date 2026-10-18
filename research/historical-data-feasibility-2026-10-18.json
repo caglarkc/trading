@@ -1,0 +1,251 @@
+{
+  "date": "2026-10-18",
+  "purpose": "Research feasibility; no provider purchase and no bulk history ingestion performed",
+  "proposed_test_period": {
+    "start": "2023-10-18",
+    "last_completed_market_day": "2026-10-16",
+    "warmup": "Add 6-12 months before start for prices/statements where the strategy requires it."
+  },
+  "sources": [
+    {
+      "dataset": "US equities and ETF minute bars",
+      "primary": "Alpaca Market Data",
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "history": "since 2016",
+      "cost": "Basic listed as free; historical 200 requests/min, latest 15 minutes restricted; API key required",
+      "route": "/v2/stocks/bars with feed=sip, start/end and pagination",
+      "verified": "official documentation; authenticated sample not yet tested",
+      "fallback": {
+        "provider": "Massive Stocks Starter",
+        "url": "https://massive.com/pricing?product=stocks",
+        "listed_monthly_usd": 29,
+        "history_years": 5,
+        "route": "aggregates REST or compressed CSV flat files"
+      }
+    },
+    {
+      "dataset": "filings and financial statements",
+      "primary": "SEC EDGAR submissions, Company Facts and filing exhibits",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "history": "public filing histories and XBRL financial data cover the intended period",
+      "cost": "public access, no API key; shared limit <=10 requests/sec across machines",
+      "route": "targeted CIK submissions and companyfacts JSON; original 10-K/10-Q/8-K and 20-F/6-K when applicable",
+      "verified": "AAPL submissions HTTP 200 from the deployment host",
+      "pit_rule": "Join reported financial facts to original accession acceptance time; do not use latest frames as past knowledge."
+    },
+    {
+      "dataset": "US macro values and revision history",
+      "primary": "FRED / ALFRED plus BLS, BEA and Fed release archives",
+      "url": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+      "related": [
+        "https://fred.stlouisfed.org/docs/api/fred/series_vintagedates.html",
+        "https://www.bls.gov/bls/news-release/",
+        "https://www.bea.gov/news",
+        "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      ],
+      "cost": "public/free sources; FRED API key for API calls",
+      "pit_rule": "ALFRED vintages provide historical as-known dates, not exact intraday release time; combine with the official publication clock."
+    },
+    {
+      "dataset": "Canada macro and USD/CAD",
+      "primary": "Bank of Canada Valet and Statistics Canada WDS",
+      "url": "https://www.bankofcanada.ca/valet/docs/",
+      "related": [
+        "https://www.statcan.gc.ca/en/developers/wds/user-guide"
+      ],
+      "cost": "public access",
+      "verified": "Three-year daily FXUSDCAD JSON HTTP 200 from deployment host",
+      "gap": "Daily Bank of Canada FX is not an hourly FX feed; use a separate historical intraday provider if intraday FX drives decisions.",
+      "intraday_candidate": "https://massive.com/docs/flat-files/forex/minute-aggregates"
+    },
+    {
+      "dataset": "company/market news",
+      "primary": "Alpaca / Benzinga historical news",
+      "url": "https://docs.alpaca.markets/us/docs/historical-news-data",
+      "route": "/v1beta1/news; symbols, start/end, pagination, include_content=true",
+      "reference": "https://docs.alpaca.markets/us/reference/news-3",
+      "history": "since 2015",
+      "gap": "Content is returned if available; account access, relevant-symbol density, article versions and body completeness require an authenticated pilot."
+    },
+    {
+      "dataset": "world events and source discovery",
+      "primary": "GDELT Events / Mentions / GKG bulk files or BigQuery",
+      "url": "https://www.gdeltproject.org/data.html",
+      "related": [
+        "https://blog.gdeltproject.org/google-bigquery-gkg-2-0-sample-queries/",
+        "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/"
+      ],
+      "history": "GDELT 2.0 archives since 2015, updates every 15 minutes",
+      "cost": "public archive; BigQuery scan/export costs separate",
+      "verified": "2023-10-18 12:00 export ZIP HTTP 206 and 138135 bytes sampled",
+      "gap": "Events and article links are not complete article bodies. Do not plan a three-year pull using the rolling DOC API; use bulk archives/BigQuery.",
+      "selection": "Company, country, topic and contemporaneous coverage/source counts; avoid selecting important events using future price reactions."
+    },
+    {
+      "dataset": "full text global news archive",
+      "primary": "NewsAPI.ai / Event Registry",
+      "url": "https://newsapi.ai/plans",
+      "history": "since 2014",
+      "listed_entry_monthly_usd": 90,
+      "cost_model": "Article archive search costs 5 vendor tokens per searched year per page, up to 100 articles/page. Vendor tokens are not GPT tokens. Total cost depends on filtered pages, not just subscription headline.",
+      "gap": "Historical availability does not guarantee every outlet, every revision, or the exact first-published body version. Verify samples and allowed local archival use."
+    },
+    {
+      "dataset": "optional open full text news archive",
+      "primary": "Common Crawl CC-NEWS",
+      "url": "https://commoncrawl.org/blog/news-dataset-available",
+      "history": "since 2016",
+      "route": "monthly warc.paths.gz and WARC objects",
+      "verified": "2023-10 index lists 642 files; one sampled object reports 1072721858 total bytes; only one byte requested from that object",
+      "gap": "File manifests are not article-level filtered indexes. A complete raw world-news download is unsuitable for current 45 GB free disk; use selected extraction/off-host processing only."
+    },
+    {
+      "dataset": "historical fund holdings and documents",
+      "primary": "SEC N-PORT, issuer documents from Invesco / ProShares / iShares",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+      "gap": "Fund-specific coverage and publication lags must be checked. Holdings as-of date is not the date the public could read them; daily point-in-time holdings for every fund are not established."
+    },
+    {
+      "dataset": "historical analyst expectations",
+      "primary": "LSEG I/B/E/S point-in-time or another separately verified snapshot product",
+      "url": "https://www.lseg.com/en/training/learning-centre/learning-paths/learning-path-for-data-solutions/learn-about-quantitative-data-solutions/learn-about-data-and-content/learn-about-ibes",
+      "gap": "Institutional access/pricing not established. Ordinary current analyst-estimate APIs are not automatically historical as-of snapshots. Missing consensus/forward P/E should remain missing in the pilot.",
+      "counterexample": "https://site.financialmodelingprep.com/education/calendar/build-an-earnings-revision-pressure-signal-estimate-drift-monitor"
+    }
+  ],
+  "server_probe": {
+    "logical_cpus": 4,
+    "memory_total_kb": 7933268,
+    "memory_available_kb": 3926908,
+    "free_disk_gib": 45.1,
+    "note": "Point-in-time host observation; existing trading and other services share this machine. Tiny sample latency is not a bulk-transfer benchmark.",
+    "public_samples": [
+      {
+        "name": "sec_submissions",
+        "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        "http_status": 200,
+        "bytes": 163690,
+        "seconds": 0.05
+      },
+      {
+        "name": "gdelt_2023",
+        "url": "https://data.gdeltproject.org/gdeltv2/20231018120000.export.CSV.zip",
+        "http_status": 206,
+        "bytes": 138135,
+        "seconds": 0.05
+      },
+      {
+        "name": "ccnews_2023_index",
+        "url": "https://data.commoncrawl.org/crawl-data/CC-NEWS/2023/10/warc.paths.gz",
+        "http_status": 206,
+        "bytes": 4954,
+        "seconds": 0.13,
+        "listed_warc_files": 642
+      },
+      {
+        "name": "boc_fx",
+        "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2023-10-18&end_date=2026-10-16",
+        "http_status": 200,
+        "bytes": 91707,
+        "seconds": 0.45
+      }
+    ]
+  },
+  "scale_estimate": {
+    "instruments": 120,
+    "assumed_sessions_per_year": 252,
+    "regular_session_minutes": 390,
+    "years": 3,
+    "minute_rows_estimate": 35380800,
+    "scope_note": "US instruments only; excludes extended hours, added instruments, FX and warmup. Expected row count changes with holidays, early closes, listing dates, halts and missing bars.",
+    "storage_policy": "Partition compressed columnar price history; retain selected document bodies, not complete global WARC/GKG archives on this host."
+  },
+  "engineering_plan": {
+    "module_count_estimate": "12 core modules, roughly 10-14 scripts/modules plus shared library and config",
+    "work_packages": [
+      {
+        "id": 1,
+        "name": "universe",
+        "scope": "historical instrument IDs, ticker aliases, listing/delisting and warmup coverage"
+      },
+      {
+        "id": 2,
+        "name": "prices",
+        "scope": "Alpaca/Massive minute bars and daily checks"
+      },
+      {
+        "id": 3,
+        "name": "corporate_actions",
+        "scope": "splits, dividends, adjustment consistency and session calendar"
+      },
+      {
+        "id": 4,
+        "name": "sec_filings",
+        "scope": "submissions, original documents and accepted timestamps"
+      },
+      {
+        "id": 5,
+        "name": "financial_facts",
+        "scope": "as-reported normalized statements from XBRL"
+      },
+      {
+        "id": 6,
+        "name": "us_macro",
+        "scope": "ALFRED/FRED vintages plus Fed/BLS/BEA release clocks"
+      },
+      {
+        "id": 7,
+        "name": "canada_fx",
+        "scope": "Bank of Canada, Statistics Canada and intraday FX adapter"
+      },
+      {
+        "id": 8,
+        "name": "company_news",
+        "scope": "Benzinga/Alpaca news and issuer press releases"
+      },
+      {
+        "id": 9,
+        "name": "world_news",
+        "scope": "GDELT topic/country index plus selected news bodies"
+      },
+      {
+        "id": 10,
+        "name": "fund_events",
+        "scope": "ETF historical disclosures/holdings and earnings-calendar evidence"
+      },
+      {
+        "id": 11,
+        "name": "replay_adapter",
+        "scope": "archive search, source reads, consistent anonymization and virtual time"
+      },
+      {
+        "id": 12,
+        "name": "quality_orchestration",
+        "scope": "deduplication, origin lineage, checkpoints, coverage tests and shared per-provider rate limits"
+      }
+    ],
+    "parallelism": "12 logical work streams can develop in parallel in a sufficiently provisioned setup; this session has 4 concurrent agent slots including the root. Downloads use normal resumable workers and shared provider limits, not continuous LLM calls.",
+    "estimated_timeline_not_benchmarked": {
+      "one_month_pilot": "1-2 working days",
+      "three_year_selected_archive_plus_adapters_and_quality_checks": "5-10 working days",
+      "broad_free_fulltext_archive_route": "2-4 weeks or more, depending on coverage and off-host processing",
+      "bulk_transfer_after_collectors_ready": "hours to multiple days depending on article count, quota, transfer speed and retries"
+    },
+    "assumptions": [
+      "API credentials and intended paid access are available when needed.",
+      "Pilot uses the present approximate 120-instrument scope and selected global/macro news, not all world news.",
+      "First iteration uses English news bodies and multilingual event discovery as available.",
+      "No provider account creation, purchase, or communications with sales included in the estimate.",
+      "The eight-model accelerated trading run and its GPT quota/runtime are separate from archive preparation."
+    ]
+  },
+  "pit_requirements": [
+    "Distinguish period_end, event_time, original publication, later updates and first known time.",
+    "A current historical-news response may contain a later edited body; use a verified historical version or conservatively delay availability.",
+    "Filter financial filings by accession acceptance timestamp, not financial reporting period end.",
+    "Do not imply a daily macro vintage or daily FX observation has an exact hourly availability without a release clock.",
+    "Build world-event relevance using information available at each simulated time; no retrospective winner/event selection.",
+    "Track source/body gaps explicitly; do not synthesize missing news, estimates or old ETF holdings."
+  ],
+  "recommendation": "First validate Alpaca SIP minute bars and Benzinga body access on a one-month pilot; combine SEC, ALFRED/Fed/BLS/BEA, BoC/StatCan and GDELT. Add NewsAPI.ai only for demonstrated global-news coverage gaps, and Massive as a documented price/FX fallback. Select a source mix by measured coverage and download cost rather than public plan headline alone."
+}
