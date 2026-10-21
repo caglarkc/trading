@@ -81,3 +81,34 @@ func TestDecisionMustReferenceItsOwnStrategySnapshot(t *testing.T) {
 		}
 	}
 }
+
+// The model API rejects uniqueItems in strict output schemas. The application
+// still rejects duplicate rule IDs before applying any decision actions.
+func TestDecisionLearningSchemaUsesApplicationUniqueness(t *testing.T) {
+	var schema struct {
+		Properties map[string]json.RawMessage `json:"properties"`
+	}
+	if err := json.Unmarshal(contracts.DecisionSchema(), &schema); err != nil {
+		t.Fatal(err)
+	}
+	var learning struct {
+		Properties map[string]map[string]any `json:"properties"`
+	}
+	if err := json.Unmarshal(schema.Properties["learning_application"], &learning); err != nil {
+		t.Fatal(err)
+	}
+	if _, present := learning.Properties["applied_rule_ids"]["uniqueItems"]; present {
+		t.Fatal("model output schema contains unsupported uniqueItems")
+	}
+	state := store.StrategyState{Version: 2, Report: bytesOf(lessonFixture())}
+	application := domain.LearningApplication{
+		Version: 2, RuleIDs: []string{"entry-v1", "entry-v1"},
+		Explanation: "This decision waits for the recorded confirmation before buying.",
+	}
+	if err := contracts.Validate(schema.Properties["learning_application"], bytesOf(application)); err != nil {
+		t.Fatal("API-compatible schema rejected a structurally valid application", err)
+	}
+	if err := ValidateLearningApplication(application, state); err == nil {
+		t.Fatal("application accepted duplicate strategy rules")
+	}
+}
