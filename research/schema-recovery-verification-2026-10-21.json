@@ -1,0 +1,195 @@
+{
+  "version": "schema-recovery-verification-v1",
+  "recovery_batch": "schema-recovery-20261021-v1",
+  "fix_commit": "4f1ac33",
+  "regression_test_commit": "41c1fbe",
+  "deployed_runner_sha256": "438c5ed69b83ae66a919d70e77d7dbfeffaa247e960d38dfd043a14406e19af2",
+  "original_failure": {
+    "http_status": 400,
+    "code": "invalid_json_schema",
+    "path": "learning_application.applied_rule_ids.uniqueItems"
+  },
+  "fix": "Remove API-incompatible uniqueItems from the decision generation schema. ValidateLearningApplication still rejects duplicate and unknown strategy rule IDs before actions are submitted.",
+  "verification_method": "Eight fresh wallet_decision jobs with current account and strategy snapshots; user-authorized additional session via startup_analysis. Old expired decision inputs were not retried.",
+  "tests": {
+    "go_test_all": "passed",
+    "duplicate_rule_semantic_validation": "passed",
+    "api_schema_uniqueness_regression": "passed"
+  },
+  "service": {
+    "active": true,
+    "enabled": true
+  },
+  "next_routine_utc": "2026-10-21T14:00:00Z",
+  "pending_routine_jobs": 48,
+  "verified_at_utc": "2026-10-21T09:36:54.890021+00:00",
+  "verified_wallet_count": 8,
+  "wallets": [
+    {
+      "code": "EWC-BALANCED",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:33:27.441592+00:00",
+      "finished_at": "2026-10-21T09:36:53.833423+00:00",
+      "decision_id": "db070599-6e98-5362-91ad-f9813fafab24",
+      "output_hash": "8981ea8a941c2e7c23352f9d66426887600a0b6f3803334a8a72f543f9f8ea60",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "EWC-01",
+        "EWC-02",
+        "EWC-03"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "QQQ-FAST",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:27:53.847036+00:00",
+      "finished_at": "2026-10-21T09:29:17.259634+00:00",
+      "decision_id": "be822096-5138-5919-9689-10195e7ad0fc",
+      "output_hash": "10ec995a1e07976b6534dc0fdb15a12d8ce7ab0496f488eb74cae31b729b2291",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "QQQ-R01",
+        "QQQ-R03"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "QQQ-PATIENT",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:29:17.278771+00:00",
+      "finished_at": "2026-10-21T09:31:38.114204+00:00",
+      "decision_id": "d9d9fb33-d75c-5271-81d3-0fce65701c70",
+      "output_hash": "c06f526005fee54db9f92003b584929ab8c0dea7aa8bf665b1a419cd55316075",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "QQQ-01",
+        "QQQ-02",
+        "QQQ-04"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "TQQQ-FAST",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:31:29.793156+00:00",
+      "finished_at": "2026-10-21T09:32:58.811058+00:00",
+      "decision_id": "963d6270-10ff-5c65-b4f9-b7f40905abb4",
+      "output_hash": "42cb26c909d5a4040f59020bcc21fa1bc64368ae1e4150131fcf8d70213572e5",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "TQQQ-R01",
+        "TQQQ-R02",
+        "TQQQ-R03"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "TQQQ-PATIENT",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:29:49.851515+00:00",
+      "finished_at": "2026-10-21T09:31:29.783497+00:00",
+      "decision_id": "30c94790-2a08-5115-851b-189d79a0cdee",
+      "output_hash": "4d335d14f67ecbdeb0c3d3335c66ab0c1c59523d8b9cca10acc48b68f8307a71",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "R1_MARUZIYET_GEREKCESI",
+        "R3_STOP_VE_YENIDEN_GIRIS"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "US-EVENT",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:32:58.82757+00:00",
+      "finished_at": "2026-10-21T09:36:15.191037+00:00",
+      "decision_id": "0d4be99d-5b62-5bea-8106-9c00ffa3e982",
+      "output_hash": "fd2b161e22bef5b42f8df6e0d4e03f737a2c3ac5bd9cccaa06478ce161aeba5e",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 2,
+      "strategy_version": 2,
+      "applied_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "US-FAST",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:27:53.846328+00:00",
+      "finished_at": "2026-10-21T09:29:49.829472+00:00",
+      "decision_id": "26105474-f66f-5f9b-9db5-4d3a158e514b",
+      "output_hash": "51d6ec606a6480fe6d6e9ae23ea4ef5991edf2f022377fbd76ab4fb0c7551cfc",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 5,
+      "strategy_version": 4,
+      "applied_rule_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "last_error": null
+    },
+    {
+      "code": "US-PATIENT",
+      "job_state": "completed",
+      "decision_state": "completed",
+      "started_at": "2026-10-21T09:31:38.135927+00:00",
+      "finished_at": "2026-10-21T09:33:27.426597+00:00",
+      "decision_id": "ebf01e36-4b78-5d12-bf61-990158f70510",
+      "output_hash": "1b03af457ae6e310eb76da66ac1f212a55d37678a0fa4097d901de2d47d87b08",
+      "model": "gpt-6.1-sol",
+      "action_types": [
+        "HOLD"
+      ],
+      "receipts_acknowledged": 1,
+      "strategy_version": 1,
+      "applied_rule_ids": [
+        "USP-01",
+        "USP-02",
+        "USP-03"
+      ],
+      "last_error": null
+    }
+  ]
+}
