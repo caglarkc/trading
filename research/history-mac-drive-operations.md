@@ -117,6 +117,13 @@ aktarılıp tam geri okumayla doğrulandı; konumu `latest-cloud-checkpoint.json
 İlk otomatik denemede geçici aktarım hatası olmuş, dosyalar korunmuş ve aynı
 aktarımı yeniden deneyerek bu gerçek doğrulama tamamlanmıştır.
 
+Ardından **201.359.360 baytlık ikinci paket**, çalışan işleyicinin yükleyici
+döngüsü tarafından otomatik yüklendi, tam geri okumayla doğrulandı ve yerel
+kopyaları temizlendi. İki paketin toplamı 338.575.360 bayttır; `cloud_blobs`
+5.355 ham dosyayı gösterir. İkinci kontrol noktası da doğrulanıp aktarılmış,
+`checkpoint_needed=0` ve yükleyici `idle` olmuştur. Böylece otomatik aktarımın
+yalnız hazırlandığı değil, gerçek veriyle çalıştığı da doğrulandı.
+
 rclone başlangıçta paylaşılan Google istemci kimliğinin 2026 içinde kullanımdan
 kaldırılacağına ilişkin uyarı verir. Mevcut erişim gerçek transferle çalışıyor;
 kimlik kapanırsa yeni bir istemci yapılandırması gerekebilir. Gözetim bunu
