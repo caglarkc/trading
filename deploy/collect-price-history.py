@@ -63,6 +63,9 @@ class Archive:
         self.start, self.end = start, end
         for name, url in CATALOGS.items():
             self.enqueue('catalog', name, {'url': url})
+        # Backfill the new source without refetching catalogs or changing old cursors.
+        self.db.execute("""INSERT OR IGNORE INTO jobs(provider,symbol,payload)
+            SELECT 'alpaca_minute',symbol,'{}' FROM jobs WHERE provider='twelve_minute'""")
         self.db.commit()
 
     def enqueue(self, provider, symbol, payload):
@@ -74,9 +77,13 @@ class Archive:
         now = time.time()
         self.db.execute('INSERT INTO requests VALUES(?,?)', (provider, now))
         self.db.commit()
-        req = urllib.request.Request(url, headers={
+        headers = {
             'User-Agent': 'Trading historical research alicaglarkocer@gmail.com',
-            'Accept-Encoding': 'identity'})
+            'Accept-Encoding': 'identity'}
+        if provider == 'alpaca_minute':
+            headers.update({'APCA-API-KEY-ID': os.environ['APCA_API_KEY_ID'],
+                            'APCA-API-SECRET-KEY': os.environ['APCA_API_SECRET_KEY']})
+        req = urllib.request.Request(url, headers=headers)
         try:
             response = urllib.request.urlopen(req, timeout=35)
         except urllib.error.HTTPError as exc:
@@ -146,10 +153,13 @@ class Archive:
         for symbol in sorted(symbols, key=lambda s: (s not in ('QQQ', 'TQQQ', 'EWC', 'SPY'), s)):
             self.enqueue('yahoo_daily', symbol, {})
             self.enqueue('twelve_minute', symbol, {'end': self.end + ' 23:59:59'})
+            self.enqueue('alpaca_minute', symbol, {})
 
     def ready_at(self, provider, now):
         last = self.db.execute('SELECT max(at) FROM requests WHERE provider=?', (provider,)).fetchone()[0] or 0
         spacing = 9 if provider == 'twelve_minute' else 2
+        if provider == 'alpaca_minute':
+            spacing = 0.4
         due = last + spacing
         if provider == 'twelve_minute':
             day = dt.datetime.fromtimestamp(now, UTC).replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
@@ -159,6 +169,13 @@ class Archive:
                 due = max(due, day + 86400 + 60)
             if not os.environ.get('TWELVE_DATA_API_KEY'):
                 due = max(due, now + 3600)
+        if provider == 'alpaca_minute':
+            if not all(os.environ.get(k) for k in ('APCA_API_KEY_ID', 'APCA_API_SECRET_KEY')):
+                return now + 3600
+            recent = self.db.execute('SELECT count(*) FROM requests WHERE provider=? AND at>?',
+                                     (provider, now - 60)).fetchone()[0]
+            if recent >= 180:
+                due = max(due, now + 60)
         return due
 
     def process(self, job):
@@ -173,6 +190,13 @@ class Archive:
                                            'events': 'div,splits,capitalGains', 'includeAdjustedClose': 'true'})
             # Yahoo uses hyphens for share classes. Raw catalog retains original symbol.
             url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + urllib.parse.quote(symbol.replace('.', '-'), safe='') + '?' + query
+        elif provider == 'alpaca_minute':
+            query = {'symbols': symbol, 'timeframe': '1Min', 'start': self.start + 'T00:00:00Z',
+                     'end': self.end + 'T23:59:59Z', 'feed': 'sip', 'adjustment': 'raw',
+                     'asof': '-', 'sort': 'asc', 'limit': 10000}
+            if payload.get('page_token'):
+                query['page_token'] = payload['page_token']
+            url = 'https://data.alpaca.markets/v2/stocks/bars?' + urllib.parse.urlencode(query)
         else:
             query = urllib.parse.urlencode({'symbol': symbol, 'interval': '1min',
                 'start_date': self.start + ' 00:00:00', 'end_date': payload['end'],
@@ -184,7 +208,8 @@ class Archive:
         if status != 200:
             # Persist no error bodies: authentication providers may reflect secrets.
             raise ValueError('HTTP_' + str(status))
-        rows, first, last, next_end = 0, None, None, None
+        rows, first, last, next_end, next_token = 0, None, None, None, None
+        terminal_state = 'done'
         if provider == 'catalog':
             self.seed(symbol, body)
         elif provider == 'sec_identity':
@@ -213,6 +238,26 @@ class Archive:
             rows = len(stamps)
             first = dt.datetime.fromtimestamp(min(stamps), UTC).isoformat()
             last = dt.datetime.fromtimestamp(max(stamps), UTC).isoformat()
+        elif provider == 'alpaca_minute':
+            data = json.loads(body)
+            bars = data.get('bars')
+            if not isinstance(bars, dict) or set(bars) - {symbol}:
+                raise ValueError('Alpaca response contains unexpected instrument')
+            values = bars.get(symbol, [])
+            next_token = data.get('next_page_token')
+            if next_token and (not isinstance(next_token, str) or next_token == payload.get('page_token')):
+                raise ValueError('Nonadvancing Alpaca pagination token')
+            rows = len(values)
+            if values:
+                stamps = [v['t'] for v in values]
+                first, last = min(stamps), max(stamps)
+                if first < self.start + 'T00:00:00Z' or last > self.end + 'T23:59:59Z':
+                    raise ValueError('Alpaca page outside requested time range')
+                for value in values:
+                    if not all(field in value for field in ('o', 'h', 'l', 'c', 'v', 't')):
+                        raise ValueError('Incomplete Alpaca OHLCV row')
+            elif not payload.get('page_token') and not next_token:
+                terminal_state = 'unavailable'
         else:
             data = json.loads(body)
             if data.get('status') != 'ok':
@@ -239,11 +284,13 @@ class Archive:
         self.save(job, url, status, body, rows, first, last)
         if next_end:
             payload['end'] = next_end
+        if next_token:
+            payload['page_token'] = next_token
         self.db.execute('UPDATE jobs SET state=?,payload=?,failures=0,error=NULL WHERE id=?',
-                        ('pending' if next_end else 'done', json.dumps(payload), job['id']))
+                        ('pending' if next_end or next_token else terminal_state, json.dumps(payload), job['id']))
         self.db.commit()
         print(json.dumps({'provider': provider, 'symbol': symbol, 'rows': rows,
-                          'first': first, 'last': last, 'more': bool(next_end)}), flush=True)
+                          'first': first, 'last': last, 'more': bool(next_end or next_token)}), flush=True)
 
     def step(self):
         if shutil.disk_usage(self.root).free < 10 * 1024**3:
@@ -251,7 +298,7 @@ class Archive:
             return False
         now = time.time()
         job = None
-        for provider in ('catalog', 'sec_identity', 'yahoo_daily', 'twelve_minute'):
+        for provider in ('catalog', 'sec_identity', 'yahoo_daily', 'twelve_minute', 'alpaca_minute'):
             if self.ready_at(provider, now) > now:
                 continue
             job = self.db.execute("SELECT * FROM jobs WHERE provider=? AND state='pending' AND due<=? ORDER BY CASE WHEN symbol IN ('QQQ','TQQQ','EWC','SPY') THEN 0 ELSE 1 END,attempted,id LIMIT 1",
@@ -274,8 +321,11 @@ class Archive:
             failures = job['failures'] + 1
             due = now + min(86400, 60 * 2**min(failures, 10))
             if category in ('HTTP_429', 'TWELVE_429'):
-                due = now + 86400
+                due = now + (65 if job['provider'] == 'alpaca_minute' else 86400)
                 # Back off the entire provider, not just one symbol.
+                self.db.execute("UPDATE jobs SET due=max(due,?) WHERE provider=? AND state='pending'", (due, job['provider']))
+            if category in ('HTTP_401', 'HTTP_403') and job['provider'] in ('alpaca_minute', 'twelve_minute'):
+                due = now + 3600
                 self.db.execute("UPDATE jobs SET due=max(due,?) WHERE provider=? AND state='pending'", (due, job['provider']))
             self.db.execute('UPDATE jobs SET failures=?,error=?,due=?,state=? WHERE id=?',
                             (failures, category, due, 'blocked' if failures >= 5 else 'pending', job['id']))
