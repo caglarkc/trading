@@ -1,0 +1,324 @@
+{
+  "date": "2026-10-25",
+  "scope": "Free-first source discovery for stages 1–3: instrument identity, three-year US stock/ETF prices and corporate actions. Documentation review only in this pass; no bulk collection or new accounts.",
+  "prior_access_report": "research/historical-access-2026-10-25.json",
+  "sources": [
+    {
+      "provider": "Alpaca",
+      "roles": [
+        "minute_prices",
+        "historical_trades",
+        "historical_quotes"
+      ],
+      "priority": "primary_candidate",
+      "free_status": "Basic is free; historical SIP queries ending at least 15 minutes ago are documented as available without a paid subscription.",
+      "history": "Since 2016; per-symbol coverage still needs verification.",
+      "delivery": "REST /v2/stocks/bars, /v2/stocks/trades, /v2/stocks/quotes; explicit feed=sip, bounded date ranges and pagination.",
+      "access_status": "Unauthenticated historical-price request returned 401; no account keys available.",
+      "gaps": [
+        "Authenticated 2023 samples",
+        "Delisted ticker/alias coverage",
+        "Consolidated volume and corporate-action adjustment checks"
+      ],
+      "references": [
+        "https://docs.alpaca.markets/us/docs/about-market-data-api",
+        "https://docs.alpaca.markets/us/docs/market-data-faq"
+      ]
+    },
+    {
+      "provider": "Twelve Data",
+      "roles": [
+        "minute_prices",
+        "daily_prices",
+        "reference_data"
+      ],
+      "priority": "second_minute_candidate",
+      "free_status": "Basic advertises 8 API credits/minute and 800/day; account entitlement must be tested.",
+      "history": "Official stock page advertises intraday from 2022, with market-specific variation.",
+      "delivery": "REST /time_series by instrument, interval, start_date and end_date; JSON/CSV.",
+      "access_status": "Documentation reviewed; no authenticated sample.",
+      "gaps": [
+        "2023 1-minute access on Basic",
+        "Intraday full-market vs selected-venue coverage; vendor clearly describes approximately 5% real-time coverage and full-market EOD coverage",
+        "Delisted securities",
+        "Free access to splits/dividends not established"
+      ],
+      "references": [
+        "https://twelvedata.com/stocks/",
+        "https://twelvedata.com/pricing",
+        "https://support.twelvedata.com/en/articles/9935903-us-equities-market-data"
+      ]
+    },
+    {
+      "provider": "Tiingo",
+      "roles": [
+        "daily_prices",
+        "splits",
+        "dividends",
+        "instrument_metadata"
+      ],
+      "priority": "daily_and_actions_crosscheck",
+      "free_status": "Starter lists 500 unique symbols/month, 50 requests/hour, 1000/day and 1 GB/month. Not an unrestricted all-market backup.",
+      "history": "Pricing lists 30+ years EOD; individual instrument start/end dates are returned by metadata.",
+      "delivery": "REST /tiingo/daily/<ticker>/prices with raw/adjusted OHLCV, divCash and splitFactor; supported_tickers.zip for catalogue.",
+      "access_status": "Documentation reviewed; token/sample not available.",
+      "gaps": [
+        "Minute-history scope not established",
+        "500-symbol monthly limit",
+        "Catalogue includes reserved symbols; listed metadata does not guarantee actual price availability"
+      ],
+      "references": [
+        "https://www.tiingo.com/pricing",
+        "https://www.tiingo.com/documentation/end-of-day"
+      ]
+    },
+    {
+      "provider": "Yahoo Finance via yfinance",
+      "roles": [
+        "daily_prices",
+        "splits",
+        "dividends"
+      ],
+      "priority": "secondary_crosscheck",
+      "free_status": "Public-data research candidate; unofficial library, personal-use terms and access/rate restrictions apply.",
+      "history": "Long daily history varies by instrument; not a validated three-year minute-history source.",
+      "delivery": "yfinance history/download and actions interfaces; preserve adjustment settings and event dates.",
+      "access_status": "Library documentation reviewed; three-year minute coverage not established.",
+      "gaps": [
+        "Intraday lookback restrictions",
+        "No complete historical listing universe",
+        "Adjustments and ticker reuse",
+        "Automated-access reliability"
+      ],
+      "references": [
+        "https://ranaroussi.github.io/yfinance/reference/api/yfinance.download.html",
+        "https://github.com/ranaroussi/yfinance"
+      ]
+    },
+    {
+      "provider": "Stooq",
+      "roles": [
+        "price_history_candidate"
+      ],
+      "priority": "conditional_candidate",
+      "free_status": "Public historical-download page identified; actual export access and coverage remain unverified.",
+      "delivery": "Historical database/download interface; no bulk URL or year range assumed.",
+      "access_status": "Web-reader request to /db/h/ returned JavaScript browser verification, not a dataset.",
+      "gaps": [
+        "Browser/export access",
+        "Actual intraday date range",
+        "Adjustment methodology",
+        "No assumption that one-minute data is offered"
+      ],
+      "references": [
+        "https://stooq.com/db/h/"
+      ]
+    },
+    {
+      "provider": "Dukascopy",
+      "roles": [
+        "separate_broker_price_crosscheck"
+      ],
+      "priority": "keep_separate_from_exchange_prices",
+      "free_status": "Official historical export widget identified; account/export conditions must be checked.",
+      "delivery": "Historical bid/ask/volume export; inspect instrument type before use.",
+      "access_status": "Official export and instrument catalogue reviewed; no sample download.",
+      "gaps": [
+        "US stock/ETF products in the reviewed catalogue are CFDs",
+        "CFD prices and volume cannot substitute for consolidated cash-equity execution data",
+        "Per-instrument historical start dates"
+      ],
+      "references": [
+        "https://www.dukascopy.com/api/data/get/historical-data-export",
+        "https://www.dukascopy.com/swiss/english/cfd/range-of-markets/"
+      ]
+    },
+    {
+      "provider": "Alpha Vantage",
+      "roles": [
+        "historical_listing_status",
+        "splits",
+        "dividends"
+      ],
+      "priority": "identity_and_actions_candidate",
+      "free_status": "Listing, dividend and split functions are documented with API keys; actual free-account entitlements must be tested. Historical intraday is explicitly Premium.",
+      "history": "LISTING_STATUS accepts historical dates after 2010-01-01 and active/delisted state.",
+      "delivery": "REST query functions LISTING_STATUS(date,state), SPLITS(symbol), DIVIDENDS(symbol); CSV/JSON as supported.",
+      "access_status": "Official documentation reviewed; no free-account sample.",
+      "gaps": [
+        "Verify free entitlement per endpoint",
+        "Delisted-universe completeness and knowledge-time semantics",
+        "DIVIDENDS/SPLITS event dates and revisions"
+      ],
+      "references": [
+        "https://www.alphavantage.co/documentation/"
+      ]
+    },
+    {
+      "provider": "Nasdaq Trader Symbol Directory",
+      "roles": [
+        "current_instrument_universe",
+        "exchange_and_etf_flags"
+      ],
+      "priority": "current_reference_crosscheck",
+      "free_status": "Public downloadable reference files; product-specific terms apply.",
+      "history": "Current trading day only; cannot be used as a complete 2023 universe.",
+      "delivery": "nasdaqlisted.txt and otherlisted.txt, pipe-delimited; filter test issues and preserve file creation timestamp.",
+      "access_status": "Official definitions reviewed; new file samples not downloaded.",
+      "gaps": [
+        "Historical snapshots",
+        "Delisted instruments",
+        "Instrument type beyond the ETF/test flags"
+      ],
+      "references": [
+        "https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs",
+        "https://nasdaqtrader.com/trader.aspx?id=symbollookup"
+      ]
+    },
+    {
+      "provider": "SEC EDGAR",
+      "roles": [
+        "company_identity",
+        "former_legal_names",
+        "corporate_action_document_evidence"
+      ],
+      "priority": "primary_public_document_source",
+      "free_status": "Public submissions and XBRL APIs require no API key.",
+      "delivery": "Submissions JSON, older-history JSON and original accession documents; extract and retain dated corporate-action evidence.",
+      "access_status": "Company submissions, facts and an original 2023 Apple 10-Q validated in prior server access check.",
+      "gaps": [
+        "CIK identifies a filer, not a unique share class",
+        "Former legal names do not constitute a full ticker-change event feed",
+        "Free-text corporate-action extraction and complete delisting coverage need separate validation"
+      ],
+      "references": [
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+      ]
+    },
+    {
+      "provider": "OpenFIGI",
+      "roles": [
+        "instrument_identifier_mapping"
+      ],
+      "priority": "identity_crosscheck",
+      "free_status": "Official API is free; free key improves throughput.",
+      "delivery": "Mapping/search API to associate FIGI and other instrument metadata.",
+      "access_status": "Official overview and FAQ reviewed; no new API sample.",
+      "gaps": [
+        "Mapping output is not a historical listing/alias event archive",
+        "Avoid merging share classes or dual listings",
+        "No bulk flat files on the site"
+      ],
+      "references": [
+        "https://www.openfigi.com/api/overview",
+        "https://www.openfigi.com/about/faq"
+      ]
+    },
+    {
+      "provider": "Issuer investor-relations and ETF sponsor archives",
+      "roles": [
+        "splits",
+        "dividends",
+        "mergers",
+        "symbol_changes"
+      ],
+      "priority": "original_document_confirmation",
+      "free_status": "Public announcements/distribution files where available; archive coverage differs by issuer.",
+      "delivery": "Per-issuer dated HTML, PDF and CSV; confirm declaration/ex/record/payment/effective dates separately.",
+      "access_status": "Source class identified; per-issuer corporate-action collection not yet tested.",
+      "gaps": [
+        "No single uniform API",
+        "Historical page loss",
+        "Missing publication times",
+        "Use exact security/share-class identity"
+      ],
+      "references": [
+        "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+        "https://www.ishares.com/us/products/239615/EWC",
+        "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"
+      ]
+    },
+    {
+      "provider": "Massive",
+      "roles": [
+        "limited_free_price_crosscheck"
+      ],
+      "priority": "not_a_free_three_year_primary",
+      "free_status": "Stocks Basic covers two years; no free Flat Files. Does not meet the three-year requirement.",
+      "delivery": "REST aggregates; use only as a limited-date crosscheck if a free key is obtained.",
+      "access_status": "Unauthenticated 2023 price request returned 401.",
+      "references": [
+        "https://massive.com/knowledge-base/article/how-much-historical-stock-data-does-massive-have",
+        "https://massive.com/pricing?product=stocks"
+      ]
+    },
+    {
+      "provider": "EODHD",
+      "roles": [
+        "limited_free_daily_and_actions_candidate"
+      ],
+      "priority": "not_a_free_three_year_primary",
+      "free_status": "Free Starter advertises past-year EOD/splits/dividends and 20 calls/day; intraday is in paid offerings.",
+      "delivery": "Free account endpoints only after per-endpoint entitlement checks.",
+      "access_status": "Official pricing/documentation reviewed; no sample.",
+      "gaps": [
+        "Past-year limit does not cover three years",
+        "No free three-year intraday entitlement established"
+      ],
+      "references": [
+        "https://eodhd.com/",
+        "https://eodhd.com/financial-apis/quick-start-with-our-financial-data-apis"
+      ]
+    },
+    {
+      "provider": "Financial Modeling Prep",
+      "roles": [
+        "limited_free_eod_and_reference_candidate"
+      ],
+      "priority": "not_a_free_minute_primary",
+      "free_status": "Basic lists 250 calls/day and EOD/reference access; price table has symbol limits. Intraday and one-minute charting appear in paid tiers.",
+      "delivery": "EOD/reference endpoints where allowed by the free key; no assumption of all-symbol access.",
+      "access_status": "Official pricing and historical endpoint FAQ reviewed; no sample.",
+      "gaps": [
+        "Per-endpoint symbol restrictions",
+        "Free three-year all-market coverage unverified",
+        "No free minute-history entitlement established"
+      ],
+      "references": [
+        "https://site.financialmodelingprep.com/developer/docs/pricing",
+        "https://site.financialmodelingprep.com/faqs?code=analyst"
+      ]
+    },
+    {
+      "provider": "Nasdaq Daily List",
+      "roles": [
+        "historical_corporate_actions_reference"
+      ],
+      "priority": "excluded_from_free_baseline",
+      "free_status": "Monthly subscription/Premium product; not the same as the free current symbol directory.",
+      "history": "Official product description advertises corporate actions back to 1999.",
+      "delivery": "Secured website/FTP under subscription; no access attempted.",
+      "access_status": "Product and pricing classification reviewed only.",
+      "references": [
+        "https://classic.nasdaqtrader.com/Trader.aspx?id=DailyListPD",
+        "https://data.nasdaq.com/databases/NDL/documentation?anchor=product-overview"
+      ]
+    }
+  ],
+  "selection_policy": [
+    "Do not count multiple websites redistributing the same underlying feed as independent market evidence.",
+    "Use consolidated raw exchange-price history for execution; keep CFD series separate.",
+    "Store original source, instrument ID, timezone, interval, session, currency, adjustment mode and event/revision dates.",
+    "Use secondary sources to crosscheck and fill explicitly documented gaps, never silently splice incompatible OHLCV/adjustment definitions.",
+    "Build the historical universe including delisted securities; current symbol lists and current identifier mappings alone are insufficient.",
+    "Preserve both raw and adjusted series; future corporate actions must not leak into the agent-visible historical price scale.",
+    "No complete free three-year all-listed-and-delisted minute archive is claimed until authenticated samples and universe/coverage checks pass."
+  ],
+  "next_validation": [
+    "Alpaca free key: 2023/2024/2025/2026 minute bars and historical quote/trade samples",
+    "Twelve Data free key: the same symbols/timestamps and feed/volume differences",
+    "Alpha Vantage free key: historical active/delisted lists plus splits/dividends",
+    "Daily-price/action crosschecks and ticker/share-class identity reconciliation"
+  ],
+  "bulk_collection_started": false
+}
