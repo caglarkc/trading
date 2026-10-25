@@ -40,6 +40,14 @@ journalctl -u trading-history.service -n 30 --no-pager
    farkı gösterir. Sağlayıcı intraday veriyi düzeltilmemiş olarak tarif eder.
    Yanlış sembol, USD dışı para birimi veya ABD dışı MIC yanıtı kabul edilmez.
    Mevcut ücretsiz hesapla gerçek 2023 QQQ dakika cevabı ayrıca doğrulandı.
+5. Alpaca SIP dakika OHLCV: `feed=sip`, `adjustment=raw`, `asof=-`, UTC,
+   sayfa başına en fazla 10.000 bar. Sayfa kısa olsa da `next_page_token` varsa
+   devam edilir. Sembol eşlemesi bilerek kapalıdır; eski isimler otomatik olarak
+   bugünkü sembolün altına taşınmaz. İlk yanıtta hiç veri yoksa iş `unavailable`
+   olur; eksiksiz indirilmiş sayılmaz. Normal seans dışındaki barlar varsa ham
+   cevapta korunur; Twelve Data normal seans serisine sessizce eklenmez.
+   Ücretsiz paper anahtarıyla QQQ/TQQQ/EWC için 2023-10-25 dakika SIP erişimi
+   HTTP 200 ve üç sembolün her birinde altı bar ile doğrulandı.
 
 Twelve Data en az dokuz saniye arayla, UTC takvim günü başına en fazla 750
 istekle kullanılır; 800 kredilik ücretsiz sınırın altında pay bırakılır. Kota
@@ -77,8 +85,15 @@ birleştirilmez; özellikle isim değiştirme ve sembolün tekrar kullanılması
 Birleşme/devralma, eski kotasyonlar, tüm borsaların dakika kapsamı ve temettünün
 duyuru/ödeme tarihleri henüz tam değildir. Haber toplanmaz.
 
-Alpaca hesabı yeni şifre ve vergi ikamet ülkesi adımında kullanıcıya bırakıldı.
-Anahtarı henüz bağlı değildir. Bu arşiv henüz Alpaca/SIP verisi içermez.
+Alpaca ücretsiz paper hesabının kaydı kullanıcı tarafından tamamlandı. Yeni paper
+API anahtarı kullanıcının ayrıca verdiği onayla oluşturuldu, gizli ortam dosyasına
+bağlandı. Kod yalnız `data.alpaca.markets` tarihsel bar endpoint'ini çağırır;
+emir göndermez ve canlı hesap açmaz. Anahtar paper işlem yetkisi taşıyabilir;
+şifre kodda, manifestte veya ortam dosyasında tutulmaz. Alpaca için en az 0,4 saniye
+arayla ve kayan 60 saniyede en fazla 180 istek uygulanır. HTTP 429 tüm Alpaca
+kuyruğunu 65 saniye, kimlik/erişim hatası 401/403 en az bir saat bekletir.
+Eski veri kuyruğu yeni kaynak için otomatik çoğaltılır; diğer kaynakların indirme
+noktaları değiştirilmez. Devam eden toplama sonuçları manifestten izlenmelidir.
 
 Sonraki temizlik aşamasında yıl/tarih bölümlü analitik dosyalar üretilebilir;
 orijinaller korunur. Günlük fiyatlar ile dakika fiyatları, feed kapsamı ve split
@@ -95,3 +110,5 @@ Doğrulama: `python3 -m unittest discover -s deploy -p collect_price_history_tes
 - [Twelve Data API parametreleri](https://twelvedata.com/docs)
 - [Nasdaq sembol sözlüğü](https://www.nasdaqtrader.com/trader.aspx?id=symboldirdefs)
 - [SEC API belgeleri](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+- [Alpaca tarihsel barlar ve sembol eşleme parametresi](https://docs.alpaca.markets/us/reference/stockbars)
+- [Alpaca SIP/IEX erişimi](https://docs.alpaca.markets/us/docs/market-data-faq)
