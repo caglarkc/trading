@@ -1,0 +1,26 @@
+[Unit]
+Description=Free historical equity raw data collector
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=trading
+Group=trading
+EnvironmentFile=/etc/trading/flow/historical.env
+ExecStart=/usr/bin/python3 /opt/trading/bin/collect-price-history.py --root /var/lib/trading/history --start 2023-10-25 --end 2026-10-23
+Restart=always
+RestartSec=30
+UMask=0077
+Nice=15
+CPUQuota=25%
+MemoryMax=256M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/trading/history
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
