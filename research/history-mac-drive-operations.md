@@ -89,10 +89,11 @@ Google Drive bağlayıcısı doğru hesabı (`alicaglarkocer@gmail.com`) doğrul
 paketi **100 MiB sınırı** nedeniyle yüklemedi. Bu başarısız denemeden sonra hiçbir
 ham dosya silinmedi.
 
-Büyük ve otomatik aktarımlar için resmî rclone hazırlandı. Google OAuth kapsamı
+Büyük ve otomatik aktarımlar için resmî rclone bağlandı. Google OAuth kapsamı
 `drive.file`: yalnız uygulamayla kullanılan belirli dosyalara erişim. Tüm Drive'a
 genel erişim istenmez. Uygulama kendi arşiv klasörünü oluşturabilir. Yeni erişim
-izni Google'ın onay ekranında kullanıcıdan ayrıca istendi; onay gelmeden tıklanmaz.
+izni Google'ın onay ekranında kullanıcıdan ayrıca istendi ve kullanıcı
+**“Evet, izin ver ve devam et”** yanıtıyla onayladı. Yetkilendirme tamamlandı.
 `drive-state.json` içindeki `awaiting_drive_authorization`, aktarımın henüz
 yetkilendirilmediği anlamına gelir; bu durumda indirme yerel alan sınırına kadar
 ilerler. Nihai klasör kimliği yetkilendirme sonrası yapılandırmadan okunmalıdır.
@@ -101,6 +102,25 @@ OAuth tamamlandıktan sonra `drive-config.json` içinde `rclone_config` (0600 do
 yolu), `rclone_remote` (uygulamanın arşiv klasörü), `folder_id`, `folder_url`
 olmalıdır. İzin token'ı bu JSON'a değil ayrı rclone config dosyasına konur.
 Yükleyici ayarları yeniden okuduğundan çalışan işleyici bu bağlantıyı otomatik görür.
+
+Güncel veri klasörü: [Trading Historical Data Archive 2023-2026](https://drive.google.com/drive/folders/1z9-pPyTx4MYR5TV90pdKmtKV0_YISgTd).
+Bağlayıcıyla oluşturulan önceki klasörde yalnız küçük erişim kontrolü dosyası
+vardır; asıl veri arşivi yukarıdaki rclone klasörüdür.
+
+İlk gerçek uçtan uca doğrulama 25 Ekim 2026'da tamamlandı: **137.216.000 baytlık**
+tar paketi Drive'a yüklendi, tamamı yeniden indirilerek SHA256
+`435846b9c27809ad785950725b7adb572b9fcb98075ab98a4063e9b2fedc000c`
+ile eşleşti. Drive dosya kimliği `1pjjEGPhunNmrcJv21NP73CwG3mu1kbI1`.
+Paket `pruned` durumuna geçti, gzip orijinalleri ve yerel tar için toplam
+269.071.922 bayt yer geri kazanıldı. Son SQLite kontrol noktası da Drive'a
+aktarılıp tam geri okumayla doğrulandı; konumu `latest-cloud-checkpoint.json` içindedir.
+İlk otomatik denemede geçici aktarım hatası olmuş, dosyalar korunmuş ve aynı
+aktarımı yeniden deneyerek bu gerçek doğrulama tamamlanmıştır.
+
+rclone başlangıçta paylaşılan Google istemci kimliğinin 2026 içinde kullanımdan
+kaldırılacağına ilişkin uyarı verir. Mevcut erişim gerçek transferle çalışıyor;
+kimlik kapanırsa yeni bir istemci yapılandırması gerekebilir. Gözetim bunu
+aktarılmış veri gibi kabul etmemeli ve erişim hatasını bildirmelidir.
 
 ## Gözetim ve tamamlanma
 
