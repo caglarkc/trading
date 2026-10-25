@@ -1,5 +1,10 @@
 # Ücretsiz ham fiyat arşivi
 
+**25 Ekim 2026 güncellemesi:** Kullanıcı veri toplamayı Hetzner'den Mac'e taşıdı.
+`trading-history.service` uzak sunucuda durdurulmuş ve devre dışı bırakılmıştır.
+Güncel çalışma ve Drive aktarım talimatları [Mac/Drive işletim notundadır](history-mac-drive-operations.md).
+Aşağıdaki sunucu yolları ilk kurulumun tarihsel kaydıdır; uzak servisi yeniden başlatmayın.
+
 25 Ekim 2026 tarihinde başlatılan toplama aralığı: **2023-10-25 – 2026-10-23**.
 Son tarih tamamlanmış son ABD işlem günüdür. Bu sabit tarih aralığı kendiliğinden
 ileri kaymaz; başka aralık ayrı arşiv dizinine alınmalıdır.
