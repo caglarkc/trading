@@ -54,6 +54,9 @@ class Archive:
             UNIQUE(provider,symbol));
           CREATE TABLE IF NOT EXISTS requests(provider TEXT,at REAL);
           CREATE INDEX IF NOT EXISTS requests_at ON requests(provider,at);
+          CREATE INDEX IF NOT EXISTS responses_path ON responses(path);
+          CREATE TABLE IF NOT EXISTS cloud_blobs(
+            path TEXT PRIMARY KEY,drive_file_id TEXT,batch_id TEXT,verified_at TEXT);
         ''')
         config = json.dumps({'start': start, 'end': end}, sort_keys=True)
         old = self.db.execute("SELECT value FROM settings WHERE key='range'").fetchone()
@@ -99,7 +102,8 @@ class Archive:
         rel = Path('raw') / job['provider'] / digest[:2] / (digest + '.gz')
         dest = self.root / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if not dest.exists():
+        archived = self.db.execute('SELECT 1 FROM cloud_blobs WHERE path=?', (str(rel),)).fetchone()
+        if not dest.exists() and not archived:
             temp = dest.with_suffix('.tmp')
             with temp.open('wb') as handle:
                 handle.write(gzip.compress(body, compresslevel=6, mtime=0))
