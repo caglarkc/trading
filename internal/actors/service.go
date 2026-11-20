@@ -208,7 +208,7 @@ func (s *Service) Run(ctx context.Context, j jobs.Job) (value any, runErr error)
 	var existing []byte
 	var existingSession *string
 	var savedInput []byte
-	var savedHash, savedState string
+	var savedHash, savedState, savedModel, savedReasoning string
 	var savedDeadline time.Time
 	var savedEvents, savedUsage []byte
 	var savedDuration int64
@@ -220,11 +220,12 @@ func (s *Service) Run(ctx context.Context, j jobs.Job) (value any, runErr error)
 	if e = jobs.Guard(work, tx, j); e != nil {
 		return nil, e
 	}
-	_, e = tx.Exec(work, "INSERT INTO decision_runs(id,wallet_id,job_id,fencing_token,deadline,state,input,input_hash,model,reasoning) VALUES($1,$2,$3,$4,$5,'running',$6,$7,$8,$9) ON CONFLICT(id) DO UPDATE SET fencing_token=excluded.fencing_token,deadline=least(decision_runs.deadline,excluded.deadline) WHERE decision_runs.wallet_id=excluded.wallet_id", did, wallet, j.ID, j.Fence, deadline, input, inputHash, modelrunner.Model, modelrunner.Reasoning)
+	model, reasoning := s.Runner.ModelDefaults()
+	_, e = tx.Exec(work, "INSERT INTO decision_runs(id,wallet_id,job_id,fencing_token,deadline,state,input,input_hash,model,reasoning) VALUES($1,$2,$3,$4,$5,'running',$6,$7,$8,$9) ON CONFLICT(id) DO UPDATE SET fencing_token=excluded.fencing_token,deadline=least(decision_runs.deadline,excluded.deadline) WHERE decision_runs.wallet_id=excluded.wallet_id", did, wallet, j.ID, j.Fence, deadline, input, inputHash, model, reasoning)
 	if e != nil {
 		return nil, e
 	}
-	if e = tx.QueryRow(work, "SELECT coalesce(output_bytes,convert_to(output::text,'UTF8')),session_id,input,input_hash,state,deadline,runtime_events,usage,coalesce(duration_ms,0) FROM decision_runs WHERE id=$1 AND wallet_id=$2", did, wallet).Scan(&existing, &existingSession, &savedInput, &savedHash, &savedState, &savedDeadline, &savedEvents, &savedUsage, &savedDuration); e != nil {
+	if e = tx.QueryRow(work, "SELECT coalesce(output_bytes,convert_to(output::text,'UTF8')),session_id,input,input_hash,state,deadline,runtime_events,usage,coalesce(duration_ms,0),model,reasoning FROM decision_runs WHERE id=$1 AND wallet_id=$2", did, wallet).Scan(&existing, &existingSession, &savedInput, &savedHash, &savedState, &savedDeadline, &savedEvents, &savedUsage, &savedDuration, &savedModel, &savedReasoning); e != nil {
 		return nil, e
 	}
 	if e = tx.Commit(work); e != nil {
@@ -269,7 +270,7 @@ func (s *Service) Run(ctx context.Context, j jobs.Job) (value any, runErr error)
 		return t.Commit(work)
 	}
 	result := modelrunner.Result{}
-	if len(existing) == 0 {
+	if len(existing) == 0 && s.Runner.NVIDIA == nil {
 		saved := filepath.Join(s.Root, wallet, "workspace", did.String()+".output.json")
 		savedPrompt, promptErr := os.ReadFile(filepath.Join(s.Root, wallet, "workspace", did.String()+".input.json"))
 		if b, e := os.ReadFile(saved); e == nil && json.Valid(b) && len(b) < 256*1024 && promptErr == nil && inputDigest([]byte(string(savedPrompt)[strings.LastIndex(string(savedPrompt), "\n")+1:])) == savedHash {
@@ -279,8 +280,8 @@ func (s *Service) Run(ctx context.Context, j jobs.Job) (value any, runErr error)
 	}
 	if len(existing) > 0 {
 		result.Output = existing
-		result.Model = modelrunner.Model
-		result.Reasoning = modelrunner.Reasoning
+		result.Model = savedModel
+		result.Reasoning = savedReasoning
 		result.Usage = savedUsage
 		result.DurationMS = savedDuration
 		if len(savedEvents) > 0 {

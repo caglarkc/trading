@@ -24,6 +24,7 @@ func main() {
 	personasPath := flag.String("personas", "/opt/trading/staging-src/config/personas.json", "trusted persona config")
 	feesPath := flag.String("fees", "/opt/trading/staging-src/config/fees.json", "trusted execution fee config")
 	walletProbe := flag.Int("wallet-probe", 0, "real private wallet/receipt acceptance: 2 or 8")
+	provider := flag.String("provider", "codex", "model provider: codex or nvidia")
 	service := flag.Bool("service", false, "persistent model job coordinator")
 	researchProbe := flag.Bool("research-probe", false, "real shared research pipeline acceptance")
 	root := flag.String("root", "/var/lib/trading/staging/wallets", "private session root")
@@ -44,6 +45,17 @@ func main() {
 		return
 	}
 	runner := modelrunner.New(*root, &modelrunner.Auth{Path: *auth}, modelrunner.Docker{Image: *image, Packages: *packages, UID: *uid, GID: *gid, Network: *network, ToolsBinary: *toolsBinary, Environment: *environment})
+	switch *provider {
+	case "nvidia":
+		nvidia, err := modelrunner.NewNVIDIA(os.Getenv("NVIDIA_API_KEY"), os.Getenv("COLLECTOR_URL"))
+		if err != nil {
+			fail(err)
+		}
+		runner.NVIDIA = nvidia
+	case "codex":
+	default:
+		fail(fmt.Errorf("unknown model provider %q", *provider))
+	}
 	if *service || *researchProbe || *walletProbe > 0 {
 		db, e := store.Open(ctx, os.Getenv("DATABASE_WORKER_URL"))
 		if e != nil {
@@ -63,7 +75,7 @@ func main() {
 		actor.Fees = &fees
 		svc.WalletHandler = actor.Run
 		if *walletProbe > 0 {
-			if *toolsBinary == "" {
+			if *provider == "codex" && *toolsBinary == "" {
 				fail(fmt.Errorf("tools-binary required for wallet probe"))
 			}
 			if e = actor.Probe(ctx, *walletProbe); e != nil {

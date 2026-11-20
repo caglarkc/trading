@@ -55,6 +55,9 @@ func (r *Runner) Recover(ctx context.Context) error {
 			}
 		}
 	}
+	if r.NVIDIA != nil {
+		return nil
+	}
 	canonical, err := os.ReadFile(r.Auth.Path)
 	if err != nil {
 		return &Error{"auth_required", "canonical login unavailable"}

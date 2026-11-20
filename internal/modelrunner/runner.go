@@ -25,6 +25,7 @@ var sessionPattern = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9-]{27}$`)
 type Runner struct {
 	Root     string
 	Auth     *Auth
+	NVIDIA   *NVIDIA
 	Launcher Launcher
 	slots    chan struct{}
 	mu       sync.Mutex
@@ -33,6 +34,13 @@ type Runner struct {
 
 func New(root string, auth *Auth, l Launcher) *Runner {
 	return &Runner{Root: root, Auth: auth, Launcher: l, slots: make(chan struct{}, 2), busy: map[string]bool{}}
+}
+
+func (r *Runner) ModelDefaults() (model, reasoning string) {
+	if r.NVIDIA != nil {
+		return "nvidia", "provider-default"
+	}
+	return Model, Reasoning
 }
 
 func (r *Runner) Run(ctx context.Context, q Request) (result Result, err error) {
@@ -69,9 +77,6 @@ func (r *Runner) Run(ctx context.Context, q Request) (result Result, err error) 
 	r.busy[q.Wallet] = true
 	r.mu.Unlock()
 	defer func() { r.mu.Lock(); delete(r.busy, q.Wallet); r.mu.Unlock() }()
-	if err = r.Auth.EnsureFresh(ctx, r.Root, r.Launcher); err != nil {
-		return result, err
-	}
 	root, err := filepath.Abs(filepath.Join(r.Root, q.Wallet))
 	if err != nil {
 		return result, err
@@ -82,20 +87,17 @@ func (r *Runner) Run(ctx context.Context, q Request) (result Result, err error) 
 			return result, err
 		}
 	}
-	var schema *jsonschema.Schema
-	if len(q.Schema) > 0 {
-		var doc any
-		if err = json.Unmarshal(q.Schema, &doc); err != nil {
-			return result, err
-		}
-		compiler := jsonschema.NewCompiler()
-		if err = compiler.AddResource("https://trading.invalid/contracts/output.json", doc); err != nil {
-			return result, err
-		}
-		schema, err = compiler.Compile("https://trading.invalid/contracts/output.json")
-		if err != nil {
-			return result, err
-		}
+	schema, err := compileSchema(q.Schema)
+	if err != nil {
+		return result, err
+	}
+	if r.NVIDIA != nil {
+		return r.NVIDIA.run(ctx, root, work, q, schema)
+	}
+	if err = r.Auth.EnsureFresh(ctx, r.Root, r.Launcher); err != nil {
+		return result, err
+	}
+	if schema != nil {
 		if err = atomicWrite(filepath.Join(work, "output.schema.json"), q.Schema, 0600); err != nil {
 			return result, err
 		}
@@ -268,6 +270,22 @@ func (r *Runner) Run(ctx context.Context, q Request) (result Result, err error) 
 	hash := sha256.Sum256([]byte(output))
 	result.OutputHash = hex.EncodeToString(hash[:])
 	return result, nil
+}
+
+func compileSchema(raw json.RawMessage) (*jsonschema.Schema, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	var doc any
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return nil, err
+	}
+	const location = "https://trading.invalid/contracts/output.json"
+	compiler := jsonschema.NewCompiler()
+	if err := compiler.AddResource(location, doc); err != nil {
+		return nil, err
+	}
+	return compiler.Compile(location)
 }
 
 func cleanEnv(env []string) []string {

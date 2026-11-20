@@ -29,12 +29,38 @@ func Tools() []tool {
 	return out
 }
 
+func NewClient(socket string) *http.Client {
+	return &http.Client{Timeout: 50 * time.Second, Transport: &http.Transport{DialContext: func(c context.Context, network, address string) (net.Conn, error) {
+		return (&net.Dialer{}).DialContext(c, "unix", socket)
+	}}}
+}
+
+func Call(ctx context.Context, client *http.Client, name string, args json.RawMessage) (string, bool, error) {
+	b, err := json.Marshal(map[string]any{"Name": name, "Arguments": args})
+	if err != nil {
+		return "", false, err
+	}
+	req, err := http.NewRequestWithContext(ctx, "POST", "http://bridge/tool", bytes.NewReader(b))
+	if err != nil {
+		return "", false, err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	res, err := client.Do(req)
+	if err != nil {
+		return "", false, fmt.Errorf("account_bridge_unavailable")
+	}
+	defer res.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(res.Body, 256*1024+1))
+	if err != nil || len(body) > 256*1024 {
+		return "", false, fmt.Errorf("tool_result_too_large")
+	}
+	return string(body), res.StatusCode == http.StatusOK, nil
+}
+
 // MCP runs as a fixed stdio subprocess inside the private model container. It
 // has no DB or signing credentials and can reach only its own Unix bridge.
 func MCP(ctx context.Context, socket string, in io.Reader, out io.Writer) error {
-	client := &http.Client{Timeout: 50 * time.Second, Transport: &http.Transport{DialContext: func(c context.Context, network, address string) (net.Conn, error) {
-		return (&net.Dialer{}).DialContext(c, "unix", socket)
-	}}}
+	client := NewClient(socket)
 	scanner := bufio.NewScanner(in)
 	scanner.Buffer(make([]byte, 4096), 1024*1024)
 	writer := json.NewEncoder(out)
@@ -77,25 +103,12 @@ func MCP(ctx context.Context, socket string, in io.Reader, out io.Writer) error 
 				callErr = e
 				break
 			}
-			b, _ := json.Marshal(p)
-			r, e := http.NewRequestWithContext(ctx, "POST", "http://bridge/tool", bytes.NewReader(b))
-			if e != nil {
-				callErr = e
-				break
+			var body string
+			var ok bool
+			body, ok, callErr = Call(ctx, client, p.Name, p.Arguments)
+			if callErr == nil {
+				result = map[string]any{"content": []map[string]string{{"type": "text", "text": body}}, "isError": !ok}
 			}
-			r.Header.Set("Content-Type", "application/json")
-			res, e := client.Do(r)
-			if e != nil {
-				callErr = fmt.Errorf("account_bridge_unavailable")
-				break
-			}
-			body, e := io.ReadAll(io.LimitReader(res.Body, 256*1024+1))
-			res.Body.Close()
-			if e != nil || len(body) > 256*1024 {
-				callErr = fmt.Errorf("tool_result_too_large")
-				break
-			}
-			result = map[string]any{"content": []map[string]string{{"type": "text", "text": string(body)}}, "isError": res.StatusCode != 200}
 		default:
 			callErr = fmt.Errorf("unsupported_mcp_method")
 		}
