@@ -22,11 +22,14 @@ import (
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
-const nvidiaEndpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
+const (
+	nvidiaEndpoint  = "https://integrate.api.nvidia.com/v1/chat/completions"
+	nvidiaKimiModel = "moonshotai/kimi-k3.1-pro"
+)
 
 var nvidiaModels = []string{
-	"moonshotai/kimi-k3.1-pro",
 	"minimaxai/minimax-m3.1-flash",
+	nvidiaKimiModel,
 	"z-ai/glm-5.3-flash",
 }
 
@@ -127,7 +130,7 @@ func (n *NVIDIA) run(ctx context.Context, root, work string, q Request, schema *
 			continue
 		}
 		result.Model, result.Tools, result.Usage = model, calls, usage
-		if model == nvidiaModels[0] {
+		if model == nvidiaKimiModel {
 			result.Reasoning = "low"
 		}
 		result.SessionID, result.Output = session, output
@@ -334,7 +337,7 @@ func (n *NVIDIA) chat(ctx context.Context, model string, messages []nvidiaMessag
 	if len(tools) > 0 {
 		payload["tools"] = tools
 	}
-	if model == "moonshotai/kimi-k3.1-pro" {
+	if model == nvidiaKimiModel {
 		payload["reasoning_effort"] = "low"
 	}
 	b, err := json.Marshal(payload)
