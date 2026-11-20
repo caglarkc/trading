@@ -122,17 +122,8 @@ func (s *Store) Seed(ctx context.Context, assets []marketdata.Asset) error {
 		}
 	}
 	state, _ := json.Marshal(domain.NewAccount())
-	for i, code := range Codes {
+	for _, code := range Codes {
 		cat := "US"
-		if i > 2 {
-			cat = "QQQ"
-			if i > 4 {
-				cat = "TQQQ"
-			}
-			if i == 7 {
-				cat = "EWC"
-			}
-		}
 		id := WalletID(code)
 		tag, e := tx.Exec(ctx, "INSERT INTO wallets(id,code,category,state) VALUES($1,$2,$3,$4) ON CONFLICT(id) DO NOTHING", id, code, cat, state)
 		if e != nil {

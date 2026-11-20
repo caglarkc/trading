@@ -117,7 +117,7 @@ func (w *Worker) handle(ctx context.Context, j jobs.Job) (any, error) {
 		if e = tx.Commit(ctx); e != nil {
 			return nil, e
 		}
-		rows, e := w.Store.Pool.Query(ctx, "SELECT wallet_id::text,id::text FROM orders WHERE asset_id=$1 AND state IN ('accepted','waiting','partially_filled') ORDER BY wallet_id,id", a.ID)
+		rows, e := w.Store.Pool.Query(ctx, "SELECT o.wallet_id::text,o.id::text FROM orders o JOIN wallets w ON w.id=o.wallet_id WHERE w.active AND o.asset_id=$1 AND o.state IN ('accepted','waiting','partially_filled') ORDER BY o.wallet_id,o.id", a.ID)
 		if e != nil {
 			return nil, e
 		}
@@ -317,7 +317,7 @@ func (w *Worker) assetBlock(ctx context.Context, j jobs.Job, asset string, block
 		_, e = tx.Exec(ctx, `UPDATE assets SET execution_blocked=EXISTS(
    SELECT 1 FROM corporate_events ce WHERE ce.asset_id=assets.id AND ce.effective_at<=now() AND (
    ce.status<>'verified' OR ce.supersedes IS NOT NULL OR ce.event_type NOT IN ('SPLIT','DIVIDEND') OR
-   EXISTS(SELECT 1 FROM wallets w WHERE NOT(coalesce((w.state->'applied_events'->>ce.id::text)::boolean,false)))
+   EXISTS(SELECT 1 FROM wallets w WHERE w.active AND NOT(coalesce((w.state->'applied_events'->>ce.id::text)::boolean,false)))
    )),quote_not_before=now() WHERE id=$1`, asset)
 	}
 	if e != nil {

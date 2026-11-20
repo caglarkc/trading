@@ -9,18 +9,24 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/shopspring/decimal"
 	"sort"
+	"strings"
 	"time"
 )
 
 type PositionView struct {
-	Asset    string     `json:"asset_id"`
-	Symbol   string     `json:"symbol"`
-	Quantity int64      `json:"quantity"`
-	Cost     string     `json:"cost_usd"`
-	Price    *string    `json:"price_usd"`
-	Value    *string    `json:"value_usd"`
-	AsOf     *time.Time `json:"price_as_of"`
-	Quality  string     `json:"quality"`
+	Asset     string     `json:"asset_id"`
+	Symbol    string     `json:"symbol"`
+	Quantity  int64      `json:"quantity"`
+	Cost      string     `json:"cost_usd"`
+	Price     *string    `json:"price_usd"`
+	Value     *string    `json:"value_usd"`
+	AsOf      *time.Time `json:"price_as_of"`
+	Quality   string     `json:"quality"`
+	PriceDate *string    `json:"price_date,omitempty"`
+}
+type HistoricalClose struct {
+	Price string
+	Date  string
 }
 type WalletView struct {
 	Unrealized    *string           `json:"unrealized_usd"`
@@ -62,7 +68,7 @@ type ObservationView struct {
 
 func ptrMoney(v decimal.Decimal) *string { s := v.String(); return &s }
 func val(s string) decimal.Decimal       { v, _ := decimal.NewFromString(s); return v }
-func valueWallet(w Wallet, names map[string]string, quotes map[string]marketdata.Snapshot, now time.Time) WalletView {
+func valueWallet(w Wallet, names map[string]string, quotes map[string]marketdata.Snapshot, now time.Time, historical ...map[string]HistoricalClose) WalletView {
 	a := w.Account
 	v := WalletView{ID: w.ID, Code: w.Code, Category: w.Category, Version: w.Version, Available: a.Available, Reserved: a.Reserved, Unsettled: a.Unsettled, Dividend: a.Dividend, Fees: a.Fees, Realized: a.Realized, Complete: true, Positions: []PositionView{}, Orders: []*domain.Order{}, Decisions: []json.RawMessage{}, Fills: []json.RawMessage{}}
 	for _, r := range a.Receivables {
@@ -105,6 +111,14 @@ func valueWallet(w Wallet, names map[string]string, quotes map[string]marketdata
 						break
 					}
 				}
+			}
+		}
+		if p.Price == nil && len(historical) > 0 {
+			if h, ok := historical[0][id]; ok {
+				p.Price = &h.Price
+				p.PriceDate = &h.Date
+				p.AsOf = nil
+				p.Quality = "historical_close"
 			}
 		}
 		if p.Price != nil {
@@ -191,7 +205,7 @@ func (s *Store) Observation(ctx context.Context) (ObservationView, error) {
 	if e != nil {
 		return out, e
 	}
-	rows, e = tx.Query(ctx, "SELECT id,code,category,account_version,state FROM wallets ORDER BY code")
+	rows, e = tx.Query(ctx, "SELECT id,code,category,account_version,state FROM wallets WHERE active ORDER BY code")
 	if e != nil {
 		return out, e
 	}
@@ -221,7 +235,28 @@ func (s *Store) Observation(ctx context.Context) (ObservationView, error) {
 	sort.Slice(wallets, func(i, j int) bool { return order[wallets[i].Code] < order[wallets[j].Code] })
 	available, equity, positions := decimal.Zero, decimal.Zero, decimal.Zero
 	for _, w := range wallets {
-		v := valueWallet(w, names, quotes, out.AsOf)
+		historical := map[string]HistoricalClose{}
+		if strings.HasPrefix(w.Code, "US-ALGO-") {
+			rows, e = tx.Query(ctx, `SELECT DISTINCT ON (f.body->>'asset_id') f.body->>'asset_id',q.body->>'raw_close',q.body->>'price_date' FROM fills f JOIN execution_quotes q ON q.id=f.body->>'quote_id' WHERE f.wallet_id=$1 AND f.body->>'execution_version'='historical-close-simulation-v1' AND q.body->>'raw_close' IS NOT NULL AND q.body->>'price_date' IS NOT NULL ORDER BY f.body->>'asset_id',f.occurred_at DESC`, w.ID)
+			if e != nil {
+				return out, e
+			}
+			for rows.Next() {
+				var id string
+				var h HistoricalClose
+				if e = rows.Scan(&id, &h.Price, &h.Date); e != nil {
+					rows.Close()
+					return out, e
+				}
+				historical[id] = h
+			}
+			e = rows.Err()
+			rows.Close()
+			if e != nil {
+				return out, e
+			}
+		}
+		v := valueWallet(w, names, quotes, out.AsOf, historical)
 		if v.Decisions, e = readJSON(ctx, tx, "SELECT jsonb_build_object('id',d.id,'state',CASE WHEN d.state<>'completed' AND j.state IN ('failed','expired') THEN j.state ELSE d.state END,'started_at',d.started_at,'finished_at',d.finished_at,'model',d.model,'output',d.output) FROM decision_runs d LEFT JOIN jobs j ON j.id=d.job_id WHERE d.wallet_id=$1 ORDER BY d.started_at DESC LIMIT 10", w.ID); e != nil {
 			return out, e
 		}
@@ -245,7 +280,7 @@ func (s *Store) Observation(ctx context.Context) (ObservationView, error) {
 	if e = tx.QueryRow(ctx, "SELECT paused,execution_enabled,live_acceptance FROM runtime_control WHERE id").Scan(&out.Paused, &out.Execution, &out.LiveAcceptance); e != nil {
 		return out, e
 	}
-	if e = tx.QueryRow(ctx, "SELECT count(*) FROM receipts WHERE delivered_at IS NULL").Scan(&out.PendingReceipts); e != nil {
+	if e = tx.QueryRow(ctx, "SELECT count(*) FROM receipts r JOIN wallets w ON w.id=r.wallet_id WHERE w.active AND r.delivered_at IS NULL").Scan(&out.PendingReceipts); e != nil {
 		return out, e
 	}
 	if out.Jobs, e = readJSON(ctx, tx, "SELECT jsonb_build_object('kind',kind,'state',state,'available_at',available_at,'deadline',deadline,'last_error',last_error) FROM jobs ORDER BY available_at DESC LIMIT 40"); e != nil {

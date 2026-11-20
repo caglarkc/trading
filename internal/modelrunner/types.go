@@ -6,8 +6,8 @@ import (
 	"time"
 )
 
-const Model = "gpt-6.1-sol"
-const Reasoning = "low"
+const Model = "gpt-6.1-terra"
+const Reasoning = "high"
 
 type Request struct {
 	OnSessionStarted func(string) error `json:"-"`

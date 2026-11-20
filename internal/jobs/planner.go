@@ -123,7 +123,7 @@ func (p Planner) Plan(ctx context.Context, now time.Time) error {
 	if !p.Calendar.Open(now) {
 		return nil
 	}
-	rows, e = p.Queue.Pool.Query(ctx, `SELECT asset_id::text, bool_or(body->>'order_type'='MARKET' OR body->>'order_type'='STOP_MARKET' AND (body->>'triggered')::boolean) FROM orders WHERE state IN ('accepted','waiting','partially_filled') GROUP BY asset_id`)
+	rows, e = p.Queue.Pool.Query(ctx, `SELECT o.asset_id::text, bool_or(o.body->>'order_type'='MARKET' OR o.body->>'order_type'='STOP_MARKET' AND (o.body->>'triggered')::boolean) FROM orders o JOIN wallets w ON w.id=o.wallet_id WHERE w.active AND o.state IN ('accepted','waiting','partially_filled') GROUP BY o.asset_id`)
 	if e != nil {
 		return e
 	}
@@ -157,7 +157,7 @@ func (p Planner) Plan(ctx context.Context, now time.Time) error {
 			return e
 		}
 	}
-	rows, e = p.Queue.Pool.Query(ctx, "SELECT DISTINCT asset_id::text FROM position_lots WHERE quantity>0")
+	rows, e = p.Queue.Pool.Query(ctx, "SELECT DISTINCT p.asset_id::text FROM position_lots p JOIN wallets w ON w.id=p.wallet_id WHERE w.active AND p.quantity>0")
 	if e != nil {
 		return e
 	}
@@ -181,7 +181,7 @@ func (p Planner) planLearning(ctx context.Context, now time.Time) error {
 	rows, err := p.Queue.Pool.Query(ctx, `SELECT w.id,coalesce(f.seq,0),coalesce(s.reviewed_through_seq,-1) FROM wallets w
 	LEFT JOIN LATERAL (SELECT reviewed_through_seq FROM strategy_versions WHERE wallet_id=w.id ORDER BY version DESC LIMIT 1) s ON true
 	LEFT JOIN LATERAL (SELECT max(f.seq) seq FROM fills f JOIN orders o ON o.wallet_id=f.wallet_id AND o.id=f.order_id WHERE f.wallet_id=w.id AND o.body->>'side'='SELL') f ON true
-	WHERE s.reviewed_through_seq IS NULL OR coalesce(f.seq,0)>s.reviewed_through_seq`)
+	WHERE w.active AND (s.reviewed_through_seq IS NULL OR coalesce(f.seq,0)>s.reviewed_through_seq)`)
 	if err != nil {
 		return err
 	}

@@ -40,9 +40,16 @@ func (s *Service) applyAndAcknowledge(ctx context.Context, j jobs.Job, did uuid.
 		return nil, e
 	}
 	var allocation struct {
-		Mandatory bool `json:"mandatory_allocation"`
+		Mandatory       bool `json:"mandatory_allocation"`
+		InitialClose    bool `json:"initial_close"`
+		InitialPurchase bool `json:"initial_purchase"`
 	}
 	json.Unmarshal(j.Payload, &allocation)
+	if allocation.InitialClose {
+		if !allocation.InitialPurchase || len(decision.Actions) != 1 || decision.Actions[0].Action != "SUBMIT" || decision.Actions[0].Side == nil || *decision.Actions[0].Side != "BUY" {
+			return nil, fmt.Errorf("initial_close_requires_one_buy")
+		}
+	}
 	if allocation.Mandatory {
 		current, err := s.Store.Wallet(ctx, wallet)
 		if err != nil {
@@ -103,7 +110,15 @@ func (s *Service) applyAndAcknowledge(ctx context.Context, j jobs.Job, did uuid.
 	}
 	receipts := []json.RawMessage{}
 	for _, a := range decision.Actions {
-		receipt, e := bridge.Submit(ctx, scope, a)
+		var receipt json.RawMessage
+		var e error
+		if allocation.InitialClose {
+			var r domain.Receipt
+			r, e = s.Store.InitialCloseBuy(ctx, j, wallet, did.String(), a, s.Calendar, *s.Fees, time.Now().UTC())
+			receipt = bytesOf(r)
+		} else {
+			receipt, e = bridge.Submit(ctx, scope, a)
+		}
 		if e != nil {
 			return nil, e
 		}

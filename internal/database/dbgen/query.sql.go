@@ -64,7 +64,7 @@ func (q *Queries) LatestSnapshot(ctx context.Context, assetID uuid.UUID) ([]byte
 }
 
 const listWallets = `-- name: ListWallets :many
-SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets ORDER BY created_at,code
+SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE active ORDER BY created_at,code
 `
 
 func (q *Queries) ListWallets(ctx context.Context) ([]Wallet, error) {
@@ -96,7 +96,7 @@ func (q *Queries) ListWallets(ctx context.Context) ([]Wallet, error) {
 }
 
 const lockWallet = `-- name: LockWallet :one
-SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE id=$1 FOR UPDATE
+SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE id=$1 AND active FOR UPDATE
 `
 
 func (q *Queries) LockWallet(ctx context.Context, id uuid.UUID) (Wallet, error) {

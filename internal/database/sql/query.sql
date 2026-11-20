@@ -1,9 +1,9 @@
 -- name: GetWallet :one
 SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE id=$1;
 -- name: LockWallet :one
-SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE id=$1 FOR UPDATE;
+SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE id=$1 AND active FOR UPDATE;
 -- name: ListWallets :many
-SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets ORDER BY created_at,code;
+SELECT id,code,category,persona_version,account_version,state,created_at FROM wallets WHERE active ORDER BY created_at,code;
 -- name: UpdateWallet :exec
 UPDATE wallets SET state=$2, account_version=account_version+1 WHERE id=$1;
 -- name: GetAction :one

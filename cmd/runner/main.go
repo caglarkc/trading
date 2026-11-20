@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/caglarkc/trading/internal/actors"
 	"github.com/caglarkc/trading/internal/bridge"
+	"github.com/caglarkc/trading/internal/calendar"
 	"github.com/caglarkc/trading/internal/domain"
 	"github.com/caglarkc/trading/internal/modelrunner"
 	"github.com/caglarkc/trading/internal/research"
@@ -23,6 +24,7 @@ func main() {
 	environment := flag.String("environment", "staging", "owned container environment label")
 	personasPath := flag.String("personas", "/opt/trading/staging-src/config/personas.json", "trusted persona config")
 	feesPath := flag.String("fees", "/opt/trading/staging-src/config/fees.json", "trusted execution fee config")
+	calendarPath := flag.String("calendar", "/opt/trading/staging-src/config/calendar.json", "trusted market calendar")
 	walletProbe := flag.Int("wallet-probe", 0, "real private wallet/receipt acceptance: 2 or 8")
 	provider := flag.String("provider", "codex", "model provider: codex or nvidia")
 	service := flag.Bool("service", false, "persistent model job coordinator")
@@ -73,6 +75,10 @@ func main() {
 			fail(e)
 		}
 		actor.Fees = &fees
+		actor.Calendar, e = calendar.Load(*calendarPath)
+		if e != nil {
+			fail(e)
+		}
 		svc.WalletHandler = actor.Run
 		if *walletProbe > 0 {
 			if *provider == "codex" && *toolsBinary == "" {

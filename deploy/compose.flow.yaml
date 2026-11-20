@@ -2,7 +2,7 @@ name: trading-flow
 services:
   migrate:
     image: ${API_IMAGE:?pin API_IMAGE}
-    env_file: /etc/trading/flow/owner.env
+    env_file: ${TRADING_FLOW_ENV_DIR:-/etc/trading/flow}/owner.env
     environment: {ASSETS_FILE: /config/assets.json}
     command: [--migrate]
     volumes: [../config:/config:ro]
@@ -13,7 +13,7 @@ services:
     security_opt: [no-new-privileges:true]
   api:
     image: ${API_IMAGE:?pin API_IMAGE}
-    env_file: /etc/trading/flow/api.env
+    env_file: ${TRADING_FLOW_ENV_DIR:-/etc/trading/flow}/api.env
     environment: {API_LISTEN: '0.0.0.0:18880', EXECUTION_ENABLED: '${EXECUTION_ENABLED:-false}', CALENDAR_FILE: /config/calendar.json, FEES_FILE: /config/fees.json}
     ports: [127.0.0.1:18880:18880]
     volumes: [../config:/config:ro]
@@ -29,7 +29,7 @@ services:
       options: {max-size: 10m, max-file: '3'}
   worker:
     image: ${READER_IMAGE:?pin READER_IMAGE}
-    env_file: /etc/trading/flow/worker.env
+    env_file: ${TRADING_FLOW_ENV_DIR:-/etc/trading/flow}/worker.env
     environment: {CALENDAR_FILE: /config/calendar.json, FEES_FILE: /config/fees.json, RENDER_URL: 'http://trading-staging-renderer-1:18881', EXECUTION_ENABLED: '${EXECUTION_ENABLED:-false}'}
     command: [--listen, '0.0.0.0:18882', --hosts, /config/source-hosts.json]
     ports: [127.0.0.1:18882:18882]
