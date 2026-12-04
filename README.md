@@ -2,19 +2,19 @@
 
 Trading, büyük dil modellerinin (LLM) piyasa verisiyle nasıl karar verdiğini inceleyen bir sanal işlem araştırma projesidir. Go API ve PostgreSQL, her sanal cüzdanın emirlerini, ücretlerini ve muhasebe kayıtlarını tutar. TypeScript gözlem paneli, cüzdanları ve işlem geçmişini tarayıcıda gösterir.
 
-> **Yatırım tavsiyesi değildir.** Proje araştırma ve eğitim amaçlıdır. Aşağıdaki sayılar sanal işlemlere aittir. Geçmiş simülasyon sonuçları gelecekteki getiriyi garanti etmez. Yazılımı kullanımınızın ve kendi yatırım kararlarınızın sorumluluğu size aittir. Gerçek işlemlerde sermayenizi kaybedebilirsiniz.
+> **Yatırım tavsiyesi değildir.** Proje araştırma ve eğitim amaçlıdır. Aşağıdaki sonuçlar sanal cüzdanlara aittir. Geçmiş simülasyon sonuçları gelecekteki getiriyi garanti etmez. Yazılımı kullanımınızın ve kendi yatırım kararlarınızın sorumluluğu size aittir. Gerçek işlemlerde sermayenizi kaybedebilirsiniz.
 
-## Sanal pilotun en yüksek kârlı üç kapanışı
+## Sanal pilotun en yüksek toplam cüzdan getirileri
 
-Sanal pilotun 14 Ekim–19 Kasım 2026 tarihleri arasındaki 90 kapanış kaydı, işlem masrafları sonrası net USD kârına göre sıralandı. Simülatör, gerçekleşme fiyatlarında gözlemlenen piyasa verilerini kullandı. Tabloda yalnızca ilk üç kapanış yer alır. Tarih ve saatler ABD Doğu saatine göredir.
+12 Ekim–19 Kasım 2026 arasında her cüzdanın değerlenebilen seansları arasından en yüksek seans sonu portföy değerini aldık. Getiriyi 100.000 USD başlangıç sermayesine göre hesaplayıp cüzdanları bu orana göre sıraladık.
 
-| Sıra | Tarih ve saat | Sanal cüzdan | Enstrüman | Satılan pay | Net kâr | Satılan payların maliyetine göre net getiri |
-| --- | --- | --- | --- | ---: | ---: | ---: |
-| 1 | 28 Ekim 2026, 10.05 | TQQQ-FAST | TQQQ | 500 | +1.704,25 USD | +%5,01 |
-| 2 | 4 Kasım 2026, 12.03 | TQQQ-FAST | TQQQ | 600 | +1.013,21 USD | +%2,76 |
-| 3 | 4 Kasım 2026, 15.03 | TQQQ-FAST | TQQQ | 600 | +695,21 USD | +%1,89 |
+| Sıra | Sanal cüzdan | Zirve tarihi | Toplam cüzdan değeri | Başlangıca göre kâr | Toplam getiri |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1 | US-PATIENT | 4 Kasım 2026 | 109.332,37 USD | +9.332,37 USD | **+%9,33** |
+| 2 | US-EVENT | 26 Ekim 2026 | 103.275,24 USD | +3.275,24 USD | **+%3,28** |
+| 3 | EWC-BALANCED | 21 Ekim 2026 | 102.043,55 USD | +2.043,55 USD | **+%2,04** |
 
-Net kâr, sanal muhasebe defterinin ilgili satış için kaydettiği tutardır. Yüzde, yuvarlama öncesi net kârın satılan paylara tahsis edilen maliyete bölünmesiyle hesaplanır. Tablo seçili kapanışları gösterir. Toplam portföy getirisi, risk veya stratejinin genel başarısı bu üç işlemden çıkarılamaz.
+Seans sonu değeri için ABD Doğu saatiyle 16.00 itibarıyla muhasebe defterindeki nakit bakiyelerini ve açık pozisyonların piyasa değerini topladık. Her açık pozisyonu kapanıştan önceki son 15 dakikada kaydedilmiş en güncel doğrulanmış fiyatla değerledik. Tüm açık pozisyonları fiyatlanabilen seansları hesaba kattık. Bu koşulu en az bir seans sağlayan 12 cüzdan sıralamaya girdi. Tablodaki kârlar, açık pozisyonların kâr ve zararını da içeren tarihsel zirvelerdir.
 
 ## Yerel kurulum
 
