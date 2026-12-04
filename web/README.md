@@ -1,7 +1,14 @@
-# Mac gözlem uygulaması
+# Gözlem paneli
 
-`npm ci --ignore-scripts && npm run dev` ile `http://127.0.0.1:5173` açılır. Node 22.12+ gerekir. HTML/CSS/vanilla TypeScript; `npm run build` tip ve üretim derlemesini kontrol eder.
+Panel cüzdanları, emirleri ve simüle gerçekleşmeleri gösterir. Node.js 22.12+ kullanın. Yerel API'yi başlatmak için [ana README'deki adımları](../README.md#yerel-kurulum) izleyin.
 
-`observe.mjs`, yalnız bu uygulama için `127.0.0.1:18883 → root@167.235.158.118:127.0.0.1:18880` SSH tüneli kurar. Vite'ın sunucu tarafındaki proxy'si, `~/.config/trading/operator.env` içindeki `OPERATOR_TOKEN` değerini inject eder. Bu dosya repo dışındadır ve 0600 olmalıdır. Token browser bundle veya URL'ye girmez. Proxy yalnız GET `/api/observation` kabul eder. Tünel 10 saniye arayla yeniden bağlanır, uygulama kapanınca kendi SSH sürecini kapatır. Port çakışmasında mevcut servisi öldürmez.
+```sh
+npm ci --ignore-scripts
+TRADING_OPERATOR_FILE=../runtime/observer.env npm run dev
+```
 
-15 saniyelik okuma üst üste bindirilmez. Bağlantı yoksa son kayıt ve zaman kalır. Eksik fiyat toplamı `—` yapar; eski/doğrulanmamış pozisyon fiyatları etiketlenir. Para backendde decimal string hesaplanır, ekranda BigInt ile cent formatlanır. Arayüz GPT çağrısı veya emir üretmez. `vite preview` statik çıktı kontrolüdür; güvenli SSH proxy yalnız `npm run dev` akışında çalışır.
+Panel [127.0.0.1:5173](http://127.0.0.1:5173) adresinde açılır. Vite, yalnızca `GET /api/observation` isteklerini yerel API'ye (`127.0.0.1:18880`) iletir. `TRADING_OPERATOR_FILE` ayarlanmazsa proxy `~/.config/trading/operator.env` dosyasını okur. `OPERATOR_TOKEN` sunucu tarafında eklenir. Dosyayı repo dışında veya Git tarafından yok sayılan `runtime/` altında ve yalnızca kendi kullanıcınız okuyabilecek şekilde saklayın.
+
+Uzak bir kurulum için `TRADING_OBSERVER_SSH_TARGET` değişkenine kendi `kullanıcı@sunucu` adresinizi verin. Gözlem paneli bu durumda yerel `18883` portundan uzak API'nin `127.0.0.1:18880` adresine SSH tüneli açar. Sunucu anahtarı SSH tarafından doğrulanmış olmalıdır. Panel kapanınca kendi SSH süreci de kapanır.
+
+`npm run build` tip kontrolünü ve üretim derlemesini çalıştırır. `npm run preview` statik derlemeyi önizler. API proxy'si için `npm run dev` kullanın.
